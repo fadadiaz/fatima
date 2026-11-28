@@ -636,7 +636,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 <script>
   const TEXTO_LISTO = 'Listo, recibí tu mensaje. Te respondo pronto.'
   const TEXTO_NEUTRO = 'una idea'
-  const TEXTO_ERROR = 'No se pudo enviar. Probá de nuevo o escribime a hola@fatima.com.ar.'
+  const TEXTO_ERROR = 'No se pudo enviar. Probá de nuevo o escribime a hola@fatima.com.ar'
   const AREA_OTRA = 'otra cosa'
 
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -661,7 +661,8 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     form && estado && anuncio && nombre && correo && otra && filaOtra && llamada && enviar &&
     select && areaBoton && areaVentana && areaValor && areaAviso && mensaje
   ) {
-    if (new URLSearchParams(window.location.search).get('llamada') === '1') llamada.checked = true
+    // Asignado siempre: sin el parámetro, el navegador no repone una marca anterior
+    llamada.checked = new URLSearchParams(window.location.search).get('llamada') === '1'
 
     // Con JavaScript, el campo oculto reemplaza al select
     select.disabled = true
