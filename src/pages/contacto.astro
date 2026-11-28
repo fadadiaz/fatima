@@ -142,12 +142,9 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 </Layout>
 
 <style>
-  /* Medidas sin equivalente en la escala: línea de los campos, línea con foco, alto del error y margen de la perilla */
+  /* Margen de la perilla: espacio interno menos el borde del interruptor */
   .pantalla-contacto {
-    --contacto-linea: 1px;
-    --contacto-linea-foco: 2px;
-    --contacto-error-alto: calc(var(--text-sm) * 1.4);
-    --interruptor-margen: calc(var(--space-4) - var(--contacto-linea));
+    --interruptor-margen: calc(var(--space-4) - 1px);
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -188,9 +185,9 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     contain: inline-size;
   }
 
-  /* Mismo espacio que reserva el error de los otros campos */
+  /* Mismo espacio que reserva el error de los otros campos (una línea de 14px con interlínea 1.4) */
   .frase-area {
-    padding-bottom: calc(var(--space-8) + var(--contacto-error-alto));
+    padding-bottom: calc(var(--space-8) + var(--text-sm) * 1.4);
   }
 
   /* Cambio de opción: la fila pasa de su alto anterior al nuevo (alturas que mide el script) */
@@ -262,7 +259,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     color: inherit;
     background: none;
     border: 0;
-    border-bottom: var(--contacto-linea) solid currentColor;
+    border-bottom: 1px solid currentColor;
     border-radius: 0;
     outline: none;
   }
@@ -270,7 +267,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
   /* Foco: línea de 2px sin mover el contenido */
   .campo input:focus,
   .area-select:focus {
-    box-shadow: 0 calc(var(--contacto-linea-foco) - var(--contacto-linea)) 0 currentColor;
+    box-shadow: 0 1px 0 currentColor;
   }
 
   /* Interletra de las frases solo con un valor real (clase del script); vacío queda normal y la vista previa del autocompletado no la hereda */
@@ -298,7 +295,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     -webkit-text-fill-color: var(--fa-black);
     box-shadow:
       inset 0 0 0 1000px var(--fa-green),
-      0 calc(var(--contacto-linea-foco) - var(--contacto-linea)) 0 currentColor;
+      0 1px 0 currentColor;
   }
 
   /* Ayuda oculta mientras el navegador completa el campo */
@@ -331,12 +328,12 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
   /* Error con alto fijo de una línea, reservado aunque esté vacío */
   .campo-error {
     display: block;
-    height: var(--contacto-error-alto);
+    height: 1lh;
     margin-top: var(--space-8);
     overflow: hidden;
     font-family: var(--font-mono);
     font-size: var(--text-sm);
-    line-height: var(--contacto-error-alto);
+    line-height: 1.4;
     letter-spacing: normal;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -467,7 +464,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     position: relative;
     width: var(--space-32);
     height: var(--space-16);
-    border: var(--contacto-linea) solid currentColor;
+    border: 1px solid currentColor;
     border-radius: var(--space-16);
     cursor: pointer;
   }

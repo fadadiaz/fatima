@@ -95,9 +95,6 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
 /* Popover: --panel-x, --punta-y y --cola-x los calcula el script; el triángulo mide --space-16 de ancho y --space-8 de alto */
 .correo-opciones {
     --popover-linea-alto: 50%;
-    --popover-punta-min: 25%;
-    --popover-punta-max: 75%;
-    --popover-separacion: 6px;
     --popover-desplazamiento: 6px;
     position: absolute;
     z-index: 10;
@@ -196,6 +193,13 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
 <script>
   import { prepararRoll } from '../scripts/roll'
 
+  // Punta del popover: rango de altura sobre el texto (fracción) y separación en celular (px)
+  const POPOVER = {
+    puntaMin: 0.25,
+    puntaMax: 0.75,
+    separacion: 6,
+  }
+
   const movil = window.matchMedia('(max-width: 768px)')
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -253,10 +257,10 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
 
     // Altura de la punta: en celular, sobre el texto; en escritorio, la del clic dentro del rango mínimo y máximo
     const alturaPunta = (e: MouseEvent, texto: DOMRect) => {
-      if (movil.matches) return -medida('--popover-separacion')
+      if (movil.matches) return -POPOVER.separacion
       if (e.detail === 0) return texto.height / 2
-      const minimo = (texto.height * medida('--popover-punta-min')) / 100
-      const maximo = (texto.height * medida('--popover-punta-max')) / 100
+      const minimo = texto.height * POPOVER.puntaMin
+      const maximo = texto.height * POPOVER.puntaMax
       return Math.max(minimo, Math.min(e.clientY - texto.top, maximo))
     }
 

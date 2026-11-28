@@ -51,11 +51,10 @@ const proyectos = await getCollection('proyectos')
 <style>
   /* Grilla de tarjetas, declarada por franja sin depender de .grid-12 */
   .grilla-proyectos {
-    --espacio-tarjetas: 56px;
     display: grid;
     grid-template-columns: 1fr;
     column-gap: 40px;
-    row-gap: var(--espacio-tarjetas);
+    row-gap: var(--space-56);
   }
 
   @media (min-width: 769px) {
