@@ -30,6 +30,12 @@ import NavSecundario from '../components/NavSecundario.astro'
     gap: var(--space-16);
     padding-block: 0;
     letter-spacing: -0.06em;
+    text-align: center;
+  }
+
+  /* El em heredado se calcula con los 16px del main: cada texto lo recalcula con su tamaño */
+  .gracias :is(h1, p) {
+    letter-spacing: -0.06em;
   }
 
   .gracias p {
