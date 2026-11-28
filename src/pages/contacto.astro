@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import NavSecundario from '../components/NavSecundario.astro'
 import CorreoGrande from '../components/CorreoGrande.astro'
+import { MENSAJE_ENVIADO } from '../lib/mensajes'
 
 // Temas del selector de área, en el orden en que se recorren
 const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramientas digitales', 'otra cosa']
@@ -26,6 +27,9 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
           netlify-honeypot="campo-extra"
         >
           <div class="contacto-frases">
+            <!-- Partida como la fila real (etiqueta y valor), para medir el mismo ancho -->
+            <span class="frase frase-medida" aria-hidden="true"><span>quiero hablar de</span> <span>herramientas digitales</span></span>
+
             <div class="frase">
               <label for="nombre">hola, soy</label>
               <span class="campo">
@@ -72,20 +76,14 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
                   <option value=""></option>
                   {areas.map((area) => <option value={area}>{area}</option>)}
                 </select>
-                <button
-                  type="button"
+                <!-- span y no button: un button no se parte entre renglones -->
+                <span
                   class="area-boton"
+                  role="button"
+                  tabindex="0"
                   data-estado="sin-elegir"
                   data-areas={JSON.stringify(areas)}
-                >
-                  <!-- Opciones ocultas apiladas: reservan el ancho de la más larga -->
-                  <span class="area-ventana">
-                    {areas.map((area) => (
-                      <span class="area-medida" aria-hidden="true">{area === 'otra cosa' ? `${area}:` : area}</span>
-                    ))}
-                    <span class="area-texto"></span>
-                  </span>
-                </button>
+                ><span class="area-ventana"><span class="area-texto"></span></span></span>
                 <input class="area-valor" type="hidden" name="area" value="" disabled>
                 <span class="area-aviso solo-lectores" aria-live="polite"></span>
               </span>
@@ -113,6 +111,11 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
           </div>
 
           <div class="contacto-acciones">
+            <div class="contacto-exito" hidden>
+              <h1 tabindex="-1">{MENSAJE_ENVIADO.titulo}</h1>
+              <p>{MENSAJE_ENVIADO.texto}</p>
+            </div>
+
             <div class="interruptor">
               <input id="llamada" name="llamada" type="checkbox" value="si" role="switch">
               <label for="llamada">prefiero que hablemos por llamada</label>
@@ -120,7 +123,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 
             <button type="submit" class="btn btn-alt btn-fill btn-xl contacto-enviar">Enviar</button>
 
-            <p class="contacto-estado" role="status" tabindex="-1"></p>
+            <p class="contacto-estado" role="status"></p>
 
             <div class="contacto-alternativa">
               <CorreoGrande />
@@ -160,6 +163,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
   }
 
   .contacto-form {
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -171,7 +175,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     display: none;
   }
 
-  /* El ancho lo marca la fila del área */
+  /* El ancho lo marca .frase-medida */
   .contacto-frases {
     width: fit-content;
     max-width: 100%;
@@ -179,10 +183,21 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     flex-direction: column;
   }
 
-  /* Las demás filas no aportan ancho propio: llegan hasta el de la fila del área */
-  .contacto-frases > .frase:not(.frase-area),
+  /* Las filas no aportan ancho propio: llegan hasta el de .frase-medida */
+  .contacto-frases > .frase:not(.frase-medida),
   .fila-otra {
     contain: inline-size;
+  }
+
+  /* Fila más larga posible en una línea, sin alto ni lugar visible: solo da el ancho máximo */
+  .frase-medida {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    white-space: nowrap;
   }
 
   /* Mismo espacio que reserva el error de los otros campos (una línea de 14px con interlínea 1.4) */
@@ -363,6 +378,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     letter-spacing: -0.06em;
     color: inherit;
     text-align: left;
+    cursor: pointer;
   }
 
   .area-boton[data-estado='sin-elegir'] {
@@ -375,13 +391,6 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     overflow: hidden;
     padding-block: 0.1em 0.3em;
     margin-block: -0.1em -0.3em;
-  }
-
-  /* Global: la medida del texto neutro la crea el script */
-  .area-ventana > :global(.area-medida) {
-    grid-area: 1 / 1;
-    white-space: nowrap;
-    visibility: hidden;
   }
 
   /* Subrayado del texto, siempre presente */
@@ -412,6 +421,40 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
   @keyframes subrayado-aparecer {
     from { text-decoration-color: transparent; }
     to { text-decoration-color: currentColor; }
+  }
+
+  /* Escritorio: la frase y el valor son un solo texto que se parte entre renglones, con subrayado por renglón */
+  @media (min-width: 769px) {
+    .frase-area {
+      display: block;
+    }
+
+    .campo-area,
+    :global(.js) .area-boton,
+    .area-ventana {
+      display: inline;
+    }
+
+    .area-ventana {
+      overflow: visible;
+      padding-block: 0;
+      margin-block: 0;
+    }
+
+    /* translate no se aplica a un texto inline: el valor nuevo entra con un fundido */
+    .area-ventana > :global(.area-texto) {
+      white-space: normal;
+      transition: none;
+    }
+
+    .area-ventana > :global(.area-texto.nuevo) {
+      animation: area-aparecer var(--subrayado-duracion) ease-in-out both;
+    }
+  }
+
+  @keyframes area-aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   /* Fila de "otra cosa" */
@@ -508,6 +551,31 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     display: none;
   }
 
+  /* Mismo mensaje y tamaños que /gracias */
+  .contacto-exito {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-16);
+    padding-block: 0;
+    text-align: center;
+  }
+
+  .contacto-exito[hidden] {
+    display: none;
+  }
+
+  .contacto-exito :is(h1, p) {
+    letter-spacing: -0.06em;
+  }
+
+  .contacto-exito p {
+    font-family: var(--font-grotesk);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+
   /* Correo chico */
   .contacto-alternativa {
     align-self: stretch;
@@ -563,8 +631,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
       left: 0;
     }
 
-    /* Las opciones ocultas no reservan ancho ni alto en celular */
-    .area-ventana > :global(.area-medida) {
+    .frase-medida {
       display: none;
     }
 
@@ -634,7 +701,8 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 </style>
 
 <script>
-  const TEXTO_LISTO = 'Listo, recibí tu mensaje. Te respondo pronto.'
+  import { MENSAJE_ENVIADO } from '../lib/mensajes'
+
   const TEXTO_NEUTRO = 'una idea'
   const TEXTO_ERROR = 'No se pudo enviar. Probá de nuevo o escribime a hola@fatima.com.ar'
   const AREA_OTRA = 'otra cosa'
@@ -651,13 +719,16 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
   const llamada = form?.querySelector<HTMLInputElement>('#llamada')
   const enviar = form?.querySelector<HTMLButtonElement>('.contacto-enviar')
   const select = form?.querySelector<HTMLSelectElement>('.area-select')
-  const areaBoton = form?.querySelector<HTMLButtonElement>('.area-boton')
+  const areaBoton = form?.querySelector<HTMLElement>('.area-boton')
   const areaVentana = areaBoton?.querySelector<HTMLElement>('.area-ventana')
   const areaValor = form?.querySelector<HTMLInputElement>('.area-valor')
   const areaAviso = form?.querySelector<HTMLElement>('.area-aviso')
   const mensaje = form?.querySelector<HTMLInputElement>('.contacto-mensaje')
+  const exito = form?.querySelector<HTMLElement>('.contacto-exito')
+  const exitoTitulo = exito?.querySelector<HTMLElement>('h1')
 
   if (
+    exito && exitoTitulo &&
     form && estado && anuncio && nombre && correo && otra && filaOtra && llamada && enviar &&
     select && areaBoton && areaVentana && areaValor && areaAviso && mensaje
   ) {
@@ -727,11 +798,6 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     const opciones: string[] = JSON.parse(areaBoton.dataset.areas ?? '[]')
     let posicion = -1
 
-    const medidaNeutra = document.createElement('span')
-    medidaNeutra.className = 'area-medida'
-    medidaNeutra.setAttribute('aria-hidden', 'true')
-    medidaNeutra.textContent = TEXTO_NEUTRO
-    areaVentana.prepend(medidaNeutra)
     const textoInicial = areaVentana.querySelector<HTMLElement>('.area-texto')
     if (textoInicial) textoInicial.textContent = TEXTO_NEUTRO
 
@@ -741,7 +807,8 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
       nuevo.textContent = texto
       const viejos = [...areaVentana.querySelectorAll<HTMLElement>('.area-texto')]
 
-      if (movimientoReducido.matches) {
+      // En escritorio el texto es inline y no se traslada: cambio directo con el fundido del CSS
+      if (movimientoReducido.matches || !movil.matches) {
         viejos.forEach((viejo) => viejo.remove())
         areaVentana.append(nuevo)
         return
@@ -775,7 +842,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     })
 
     const conAlto = (cambio: () => void) => {
-      if (!filaArea || movimientoReducido.matches || !movil.matches) {
+      if (!filaArea || movimientoReducido.matches) {
         cambio()
         return
       }
@@ -891,8 +958,9 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
         })
         if (!respuesta.ok) throw new Error(String(respuesta.status))
         form.classList.add('enviado')
-        estado.textContent = TEXTO_LISTO
-        estado.focus()
+        exito.hidden = false
+        exitoTitulo.focus()
+        anunciar(`${MENSAJE_ENVIADO.titulo}. ${MENSAJE_ENVIADO.texto}`)
       } catch {
         estado.textContent = TEXTO_ERROR
         enviar.disabled = false

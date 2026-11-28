@@ -4,6 +4,8 @@ interface Props {
 }
 const { bg = 'bg-orange' } = Astro.props
 const ruta = Astro.url.pathname.replace(/\/$/, '') || '/'
+// Sobre fondo verde (contacto y gracias) el hover es verde oscuro
+const hover = bg === 'bg-green' ? 'btn-green-alt' : 'btn-pink'
 
 // Página actual: 'page' en la página exacta, 'true' en sus subpáginas
 const actual = (destino: string) =>
@@ -15,7 +17,7 @@ const id = `menu-${Math.random().toString(36).slice(2, 8)}`
 
 <button
   type="button"
-  class="btn btn-alt btn-pink btn-burger"
+  class:list={['btn btn-alt btn-burger', hover]}
   aria-label="Abrir menú"
   aria-controls={id}
   aria-expanded="false"
@@ -28,7 +30,7 @@ const id = `menu-${Math.random().toString(36).slice(2, 8)}`
     <a href="/"><img alt="Texto fátima color negro" src="/logo-fatima.svg"></a>
     <button
       type="button"
-      class="btn btn-alt btn-pink btn-cerrar"
+      class:list={['btn btn-alt btn-cerrar', hover]}
       aria-label="Cerrar menú"
       aria-controls={id}
       aria-expanded="false"
@@ -37,9 +39,9 @@ const id = `menu-${Math.random().toString(36).slice(2, 8)}`
     </button>
   </div>
   <div class="content-nav">
-    <a class:list={['btn btn-pink', { activo: actual('/proyectos') }]} aria-current={actual('/proyectos')} href="/proyectos">Proyectos</a>
-    <a class:list={['btn btn-pink', { activo: actual('/galeria') }]} aria-current={actual('/galeria')} href="/galeria">Galería</a>
-    <a class:list={['btn btn-pink', { activo: actual('/sobre-mi') }]} aria-current={actual('/sobre-mi')} href="/sobre-mi">Sobre mí</a>
+    <a class:list={['btn', hover, { activo: actual('/proyectos') }]} aria-current={actual('/proyectos')} href="/proyectos">Proyectos</a>
+    <a class:list={['btn', hover, { activo: actual('/galeria') }]} aria-current={actual('/galeria')} href="/galeria">Galería</a>
+    <a class:list={['btn', hover, { activo: actual('/sobre-mi') }]} aria-current={actual('/sobre-mi')} href="/sobre-mi">Sobre mí</a>
     <a class="btn btn-fill" aria-current={actual('/contacto')} href="/contacto">Contacto</a>
   </div>
 </nav>

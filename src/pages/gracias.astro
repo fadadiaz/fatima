@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import NavSecundario from '../components/NavSecundario.astro'
+import { MENSAJE_ENVIADO } from '../lib/mensajes'
 ---
 
 <Layout
@@ -11,8 +12,8 @@ import NavSecundario from '../components/NavSecundario.astro'
   <div class="pantalla-gracias bg-green">
     <NavSecundario bg="bg-green" />
     <main class="gracias min-padding">
-      <h1>mensaje enviado</h1>
-      <p>te respondo en breve</p>
+      <h1>{MENSAJE_ENVIADO.titulo}</h1>
+      <p>{MENSAJE_ENVIADO.texto}</p>
     </main>
   </div>
 </Layout>
