@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import NavSecundario from '../components/NavSecundario.astro'
 import CorreoGrande from '../components/CorreoGrande.astro'
+import MensajeEnviado from '../components/MensajeEnviado.astro'
 
 // Temas del selector de área, en el orden en que se recorren
 const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramientas digitales', 'otra cosa']
@@ -13,7 +14,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 >
   <div class="pantalla-contacto bg-green">
     <NavSecundario bg="bg-green" />
-    <main class="margin-main">
+    <main class="contacto-principal margin-main">
       <h1 class="solo-lectores">Contacto</h1>
 
       <section class="contacto min-padding">
@@ -120,7 +121,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 
             <button type="submit" class="btn btn-alt btn-fill btn-xl contacto-enviar">Enviar</button>
 
-            <p class="contacto-estado" role="status" tabindex="-1"></p>
+            <p class="contacto-estado" role="status"></p>
 
             <div class="contacto-alternativa">
               <CorreoGrande />
@@ -134,10 +135,11 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
             <label>No completar: <input name="campo-extra" tabindex="-1" autocomplete="off"></label>
           </p>
         </form>
-
-        <p class="contacto-anuncio solo-lectores" aria-live="polite"></p>
       </section>
     </main>
+    <MensajeEnviado oculto />
+    <!-- Fuera de los main, para que el anuncio se lea con cualquiera de los dos oculto -->
+    <p class="contacto-anuncio solo-lectores" aria-live="polite"></p>
   </div>
 </Layout>
 
@@ -166,8 +168,8 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     gap: var(--space-32);
   }
 
-  /* Enviado: quedan la confirmación y el correo */
-  .contacto-form.enviado :is(.contacto-frases, .interruptor, .contacto-enviar) {
+  /* main tiene display: flex global, que pisa al atributo hidden */
+  .contacto-principal[hidden] {
     display: none;
   }
 
@@ -634,13 +636,15 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 </style>
 
 <script>
-  const TEXTO_LISTO = 'Listo, recibí tu mensaje. Te respondo pronto.'
   const TEXTO_NEUTRO = 'una idea'
   const TEXTO_ERROR = 'No se pudo enviar. Probá de nuevo o escribime a hola@fatima.com.ar'
   const AREA_OTRA = 'otra cosa'
 
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)')
 
+  const principal = document.querySelector<HTMLElement>('.contacto-principal')
+  const enviado = document.querySelector<HTMLElement>('.mensaje-enviado')
+  const enviadoTitulo = enviado?.querySelector<HTMLElement>('h1')
   const form = document.querySelector<HTMLFormElement>('.contacto-form')
   const estado = document.querySelector<HTMLElement>('.contacto-estado')
   const anuncio = document.querySelector<HTMLElement>('.contacto-anuncio')
@@ -658,6 +662,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
   const mensaje = form?.querySelector<HTMLInputElement>('.contacto-mensaje')
 
   if (
+    principal && enviado && enviadoTitulo &&
     form && estado && anuncio && nombre && correo && otra && filaOtra && llamada && enviar &&
     select && areaBoton && areaVentana && areaValor && areaAviso && mensaje
   ) {
@@ -890,9 +895,10 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
           body: cuerpo.toString(),
         })
         if (!respuesta.ok) throw new Error(String(respuesta.status))
-        form.classList.add('enviado')
-        estado.textContent = TEXTO_LISTO
-        estado.focus()
+        principal.hidden = true
+        enviado.hidden = false
+        enviadoTitulo.focus()
+        anunciar(`${enviadoTitulo.textContent}. ${enviado.querySelector('p')?.textContent ?? ''}`)
       } catch {
         estado.textContent = TEXTO_ERROR
         enviar.disabled = false

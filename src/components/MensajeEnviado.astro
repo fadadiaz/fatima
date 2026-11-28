@@ -1,0 +1,67 @@
+---
+// Confirmación de envío del formulario (/gracias y estado de éxito de /contacto)
+import CorreoGrande from './CorreoGrande.astro'
+
+interface Props {
+  oculto?: boolean
+}
+
+const { oculto = false } = Astro.props
+---
+
+<main class="mensaje-enviado margin-main min-padding" hidden={oculto}>
+  <div class="mensaje-enviado-bloque">
+    <h1 tabindex="-1">mensaje enviado</h1>
+    <p>te respondo en breve</p>
+    <div class="mensaje-enviado-correo">
+      <CorreoGrande />
+    </div>
+  </div>
+</main>
+
+<style>
+  .mensaje-enviado {
+    align-items: center;
+    letter-spacing: -0.06em;
+    padding-block: 0;
+  }
+
+  /* main tiene display: flex global, que pisa al atributo hidden */
+  .mensaje-enviado[hidden] {
+    display: none;
+  }
+
+  .mensaje-enviado-bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+
+  .mensaje-enviado h1:focus {
+    outline: none;
+  }
+
+  /* 64px entre el texto y el correo; el popover no hereda la interletra */
+  .mensaje-enviado-correo {
+    align-self: stretch;
+    margin-top: var(--space-48);
+    letter-spacing: normal;
+  }
+
+  .mensaje-enviado-correo :global(.correo-imagen) {
+    width: var(--ancho-320);
+    margin-left: auto;
+  }
+
+  .mensaje-enviado-correo :global(.correo-imagen img) {
+    width: 100%;
+  }
+
+  /* Celular: todo el ancho, como el formulario */
+  @media (max-width: 768px) {
+    .mensaje-enviado-bloque {
+      align-self: stretch;
+    }
+  }
+</style>
