@@ -269,6 +269,8 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     box-shadow: 0 1px 0 currentColor;
   }
 
+  /* Solo con valor real, para que la vista previa del autocompletado no herede la interletra */
+  .campo input.con-valor,
   .area-select {
     letter-spacing: -0.06em;
   }
@@ -667,6 +669,14 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     areaValor.disabled = false
     otra.disabled = true
 
+    // Clase con-valor solo con texto escrito o autocompletado; la vista previa del navegador no cambia el valor
+    const marcarValor = (campo: HTMLInputElement) => campo.classList.toggle('con-valor', campo.value !== '')
+    ;[nombre, correo, otra].forEach((campo) => {
+      marcarValor(campo)
+      campo.addEventListener('input', () => marcarValor(campo))
+      campo.addEventListener('change', () => marcarValor(campo))
+    })
+
     // Anuncio en la región aria-live; se vacía antes para repetir un mismo mensaje
     const anunciar = (texto: string) => {
       anuncio.textContent = ''
@@ -802,6 +812,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
       otra.disabled = !conOtra
       if (!conOtra) {
         otra.value = ''
+        marcarValor(otra)
         marcar(otra, '')
         delete otra.dataset.revisar
       }
