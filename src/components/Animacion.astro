@@ -29,7 +29,6 @@ if (!animacion) throw new Error(`[Animacion] ${nombre} no tiene MP4 en public/an
 ></video>
 
 <script>
-  // El MP4 se pide a menos de 300px de la pantalla y se reproduce solo mientras se ve
   const videos = [...document.querySelectorAll<HTMLVideoElement>('video.animacion[data-src]')]
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)')
 

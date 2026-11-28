@@ -196,7 +196,6 @@ const areas = [
 
     let anterior = headerHome.getBoundingClientRect().bottom
 
-    // Estado inicial sin animación
     navFlotante.classList.add('sin-transicion')
     aplicar(anterior <= ENTRADA)
     requestAnimationFrame(() => requestAnimationFrame(() => navFlotante.classList.remove('sin-transicion')))

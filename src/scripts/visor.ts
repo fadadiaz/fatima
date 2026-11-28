@@ -55,8 +55,6 @@ export function crearVisor(opciones: OpcionesVisor) {
   const capaActual = () => medio!.querySelector<HTMLElement>('.visor-capa:last-child')
   const palabrasTitulo = () => (titulo ? [...titulo.querySelectorAll('.mascara-texto')] : [])
 
-  // Capa con la caja final de la imagen desde el primer cuadro: miniatura estirada y la versión grande encima
-  // con un fundido al cargar; para las animaciones pesadas, el video con su póster (con movimiento reducido, solo el póster)
   function crearCapa(dato: ImagenVisor) {
     const capa = document.createElement('div')
     capa.className = 'visor-capa'
@@ -112,7 +110,6 @@ export function crearVisor(opciones: OpcionesVisor) {
   const videoDe = (capa: HTMLElement | null) => capa?.querySelector('video') ?? null
   const reproducir = (capa: HTMLElement | null) => videoDe(capa)?.play().catch(() => {})
 
-  // Libera la capa: pausa el video y deja de decodificarlo
   function liberar(capa: HTMLElement | null) {
     const video = videoDe(capa)
     if (video) {
@@ -152,7 +149,7 @@ export function crearVisor(opciones: OpcionesVisor) {
     }
   }
 
-  // Zoom: transform sobre la capa actual (escala desde su centro y desplazamiento), sin tocar el layout
+  // Zoom solo con transform, sin tocar el layout
   let zoom = { activo: false, escala: 1, x: 0, y: 0 }
   let arrastre: { puntero: number; x: number; y: number; desdeX: number; desdeY: number; movio: boolean } | null = null
   let ignorarClic = false
@@ -173,8 +170,7 @@ export function crearVisor(opciones: OpcionesVisor) {
     medio!.setAttribute('aria-pressed', String(zoom.activo))
   }
 
-  // Desplazamiento dentro de los bordes: la imagen ampliada siempre cubre la pantalla;
-  // en el eje en que es más chica que la pantalla, queda centrada
+  // La imagen ampliada siempre cubre la pantalla; en el eje en que es más chica, queda centrada
   function encajar(x: number, y: number, escala: number) {
     const caja = medio!.getBoundingClientRect()
     const eje = (valor: number, tamano: number, centro: number, pantalla: number) => {
@@ -193,7 +189,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     capa.style.transform = zoom.activo ? `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.escala})` : ''
   }
 
-  // Versión más grande encima de la actual, con el mismo fundido que la grande
   function cargarZoom(capa: HTMLElement) {
     const dato = imagenes[indiceActual]
     if (!dato.zoom || dato.zoom === dato.grande || capa.querySelector('.visor-zoom')) return
@@ -210,8 +205,7 @@ export function crearVisor(opciones: OpcionesVisor) {
     capa.append(img)
   }
 
-  // Amplía desde un punto de la pantalla, que queda en su lugar salvo que haga falta para no mostrar los bordes;
-  // sin punto, desde el centro
+  // El punto ampliado queda en su lugar salvo para no mostrar bordes; sin punto, desde el centro
   function ampliar(capa: HTMLElement, puntoX?: number, puntoY?: number) {
     const dato = imagenes[indiceActual]
     const caja = medio!.getBoundingClientRect()
@@ -302,7 +296,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     tituloEntra(0.5)
   }
 
-  // Imagen vecina en el orden de la lista: fundido cruzado entre las dos capas, cada una con su caja
   async function vecina(paso: number) {
     if (!abierto || animando) return
     const saliente = capaActual()
@@ -430,7 +423,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     alternarZoom(e.clientX, e.clientY)
   })
 
-  // Arrastre con mouse o dedo, sin inercia
   medio.addEventListener('pointerdown', (e) => {
     ignorarClic = false
     const capa = capaActual()
@@ -457,7 +449,6 @@ export function crearVisor(opciones: OpcionesVisor) {
   medio.addEventListener('pointerup', soltar)
   medio.addEventListener('pointercancel', soltar)
 
-  // Rueda del mouse y trackpad: mueven la imagen ampliada
   visor.addEventListener(
     'wheel',
     (e) => {
@@ -509,7 +500,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     if (e.key === 'ArrowRight') vecina(1)
   })
 
-  // Con la ventana redimensionada, la imagen ampliada sigue dentro de sus bordes
   window.addEventListener('resize', () => {
     const capa = capaActual()
     if (zoom.activo && conZoom(capa)) mover(capa, zoom.x, zoom.y, false)

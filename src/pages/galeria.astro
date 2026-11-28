@@ -78,8 +78,7 @@ while (mezcla.length) {
   mezcla.splice(mezcla.indexOf(elegida), 1)
 }
 
-// Versión grande para el visor (sharp no agranda); las animaciones pesadas muestran un póster hasta abrirse.
-// Las medidas salen de getImage: leer cualquier propiedad del import copiaría el original a dist/
+// Medidas desde getImage: leer una propiedad del import copiaría el original a dist/
 const fotos = await Promise.all(
   orden.map(async (foto) => {
     const animacion = /\.gif$/i.test(foto.ruta) ? await analizarAnimacion(foto.ruta) : null
@@ -225,7 +224,7 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     }
   }
 
-  /* Lienzo infinito: solo con JavaScript y sin movimiento reducido; ocupa toda la ventana, detrás del menú */
+  /* Lienzo infinito: solo con JavaScript y sin movimiento reducido */
   .lienzo {
     display: none;
     position: fixed;
@@ -355,7 +354,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
   const VIDEOS_EN_LIENZO = 2 // reproducciones simultáneas como máximo
   const CERCA_VIDEO = 300 // px fuera de la pantalla en los que ya se pide el MP4
 
-  // Libera el video: deja de decodificar y vuelve a mostrar el póster
   const liberarVideo = (video: HTMLVideoElement) => {
     if (!video.getAttribute('src')) return
     video.pause()
@@ -363,7 +361,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     video.load()
   }
 
-  // Mosaico: cada video se pide cerca de la pantalla y se reproduce solo mientras se ve
   if (conVideo) {
     const cerca = new IntersectionObserver(
       (entries) => {
@@ -454,7 +451,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     boton.addEventListener('click', () => visor?.abrir(boton, i))
   })
 
-  // Lienzo infinito
   let medidas = { ancho: 0, celdaAncho: 0, celdaAlto: 0, altoMax: 0, huecoH: 0, huecoV: 0 }
   let paso = CONFIG.paso
   let objetivoX = 0
@@ -467,7 +463,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
   let animando = false
   const fotosLienzo = new Map<string, HTMLButtonElement>()
 
-  // Arrastre
   let arrastrando = false
   let movio = false
   let inicioX = 0
@@ -579,7 +574,7 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     gestionarVideos()
   }
 
-  // Videos del lienzo: solo los más cercanos al centro tienen MP4 y se reproducen mientras se ven; los demás muestran el póster
+  // Solo los videos más cercanos al centro tienen MP4
   function gestionarVideos() {
     if (!capa || !conVideo || !gsap) return
     const videos = [...capa.querySelectorAll<HTMLVideoElement>('video.lienzo-video')]
@@ -695,14 +690,12 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     lienzo.style.setProperty('--escala-hover', String(CONFIG.hoverScale))
 
     medir()
-    // La primera foto arranca en el centro del lienzo
     objetivoX = actualX = lienzo.clientWidth / 2 - medidas.celdaAncho / 2
     objetivoY = actualY = lienzo.clientHeight / 2 - medidas.celdaAlto / 2
     capa.style.transform = `translate3d(${actualX}px, ${actualY}px, 0)`
     actualizarVisibles()
     aparecer()
 
-    // Arrastre con mouse y con el dedo
     lienzo.addEventListener('pointerdown', (e) => {
       if (abierto() || (e.pointerType === 'mouse' && e.button !== 0)) return
       arrastrando = true
@@ -772,7 +765,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
         objetivoX -= dx
         objetivoY -= dy
         pedir()
-        // Inercia al terminar de girar la rueda
         window.clearTimeout(ruedaFin)
         ruedaFin = window.setTimeout(() => {
           if (movimientoReducido.matches) return
@@ -784,7 +776,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
       { passive: false }
     )
 
-    // Flechas: mueven el lienzo con suavizado
     const direcciones: Record<string, [number, number]> = {
       ArrowLeft: [1, 0],
       ArrowRight: [-1, 0],

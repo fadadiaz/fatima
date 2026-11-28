@@ -145,11 +145,7 @@ const ogImagen = await getImage({
     white-space: pre-line;
 }
 
-  /* Entrada escalonada de los bloques en orden de lectura; --orden lo asigna el script */
-  main {
-    --bloque-escalon: 90ms;
-  }
-
+  /* Entrada escalonada de los bloques; --orden y --bloque-escalon los asigna el script */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) :is(.proyecto-header, .proyecto-body) > :global(*) {
       opacity: 0;
@@ -341,7 +337,6 @@ const ogImagen = await getImage({
     alCerrar: () => cuerpo?.classList.remove('atenuado'),
   })
 
-  // Cada imagen del cuerpo se vuelve un botón que abre el visor
   if (visor) {
     fotos.forEach((img, i) => {
       img.setAttribute('role', 'button')

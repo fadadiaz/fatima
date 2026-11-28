@@ -123,7 +123,6 @@ const slides = (
     let visible = true
     let ultimoCuadro = performance.now()
 
-    // Arrastre
     let arrastrando = false
     let punteroId: number | null = null
     let inicioX = 0
@@ -251,7 +250,6 @@ const slides = (
       const izquierda = slide.offsetLeft + posicion
       const derecha = izquierda + slide.offsetWidth
       if (izquierda < 0 || derecha > contenedor.clientWidth) {
-        // Alineada al borde izquierdo: la posición queda dentro de la primera vuelta
         posicion = -slide.offsetLeft
         velocidad = 0
       }

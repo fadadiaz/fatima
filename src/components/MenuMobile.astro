@@ -130,7 +130,6 @@ const id = `menu-${Math.random().toString(36).slice(2, 8)}`
     const btnCerrar = menu?.querySelector<HTMLButtonElement>('.btn-cerrar')
     if (!menu || !btnCerrar) return
 
-    // Estado accesible
     const marcar = (abierto: boolean) => {
       menu.classList.toggle('is-open', abierto)
       menu.inert = !abierto

@@ -1,7 +1,6 @@
 ---
 // Correo grande con subrayado y menú de enviar y copiar (pie y contacto)
 
-// Textos de las acciones del correo
 const TEXTO_ENVIAR = 'enviar email'
 const TEXTO_COPIAR = 'copiar email'
 const TEXTO_COPIADO = 'copiado'
@@ -92,10 +91,8 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
     transition: clip-path var(--subrayado-duracion) ease-in-out;
 }
 
-/* Popover: --panel-x, --punta-y y --cola-x los calcula el script; el triángulo mide --space-16 de ancho y --space-8 de alto */
+/* Popover: --panel-x, --punta-y y --cola-x los calcula el script */
 .correo-opciones {
-    --popover-linea-alto: 50%;
-    --popover-desplazamiento: 6px;
     position: absolute;
     z-index: 10;
     left: var(--panel-x, 0);
@@ -110,7 +107,7 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
     color: var(--fa-black);
     visibility: hidden;
     opacity: 0;
-    transform: translateY(var(--popover-desplazamiento));
+    transform: translateY(6px);
     transition:
         opacity var(--duracion-corta) ease,
         transform var(--duracion-corta) ease,
@@ -146,12 +143,12 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
     min-height: var(--btn-height);
 }
 
-/* Línea entre los botones, centrada y con el alto relativo al del panel */
+/* Línea entre los botones */
 .correo-separador {
     align-self: stretch;
     width: 1px;
     margin-block: calc(-1 * var(--space-4));
-    background: linear-gradient(currentColor, currentColor) center / 100% var(--popover-linea-alto) no-repeat;
+    background: linear-gradient(currentColor, currentColor) center / 100% 50% no-repeat;
 }
 
 .aviso-copiado {
@@ -163,7 +160,7 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
     white-space: nowrap;
 }
 
-/* Celular: panel al 90% de la pantalla y botones con alto táctil */
+/* Celular */
 @media (max-width: 768px) {
   .correo-opciones {
     width: min(90vw, 100%);
@@ -223,7 +220,6 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
       if (!movimientoReducido.matches) prepararRoll(copiar)
     }
 
-    // Subrayado: entra con el hover y sale hacia la derecha cuando deja de mostrarse
     const mostrada = () => boton.matches(':hover, :focus-visible') || abierto()
     let visible = false
     const revisarLinea = () => {
@@ -246,7 +242,6 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
       revisarLinea()
     }
 
-    // Cierre al elegir una opción; el foco vuelve al correo si estaba en el panel
     const cerrar = () => {
       const conFoco = opciones.contains(document.activeElement)
       marcar(false)
@@ -255,7 +250,6 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
 
     const medida = (nombre: string) => parseFloat(getComputedStyle(opciones).getPropertyValue(nombre)) || 0
 
-    // Altura de la punta: en celular, sobre el texto; en escritorio, la del clic dentro del rango mínimo y máximo
     const alturaPunta = (e: MouseEvent, texto: DOMRect) => {
       if (movil.matches) return -POPOVER.separacion
       if (e.detail === 0) return texto.height / 2
@@ -264,7 +258,6 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
       return Math.max(minimo, Math.min(e.clientY - texto.top, maximo))
     }
 
-    // Punta en el clic (en x) o en el centro con teclado; panel dentro de la ventana y del correo
     const ubicar = (e: MouseEvent) => {
       const caja = bloque.getBoundingClientRect()
       const texto = imagen.getBoundingClientRect()

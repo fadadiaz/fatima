@@ -108,7 +108,7 @@ body {
   line-height: var(--text-lg);
 }
 
-/* Página de una sola pantalla (prop sinScroll del Layout); sin JavaScript o con movimiento reducido, scroll normal */
+/* Página de una sola pantalla (prop sinScroll del Layout) */
 @media (prefers-reduced-motion: no-preference) {
   .js body.sin-scroll {
     height: 100svh;
@@ -509,8 +509,7 @@ button {
 }
 
 /* ─── SUBRAYADO ANIMADO ────────────────────── */
-/* Entra de izquierda a derecha y se retira hacia la derecha; se activa también con el hover del link que lo contiene */
-/* Con varias líneas, el script las separa en .sub-linea: entran una tras otra y salen en orden inverso */
+/* Con varias líneas, el script las separa en .sub-linea */
 .subrayado,
 .sub-linea {
   display: inline;

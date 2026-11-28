@@ -78,7 +78,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
                   data-estado="sin-elegir"
                   data-areas={JSON.stringify(areas)}
                 >
-                  <!-- Todas las opciones apiladas y ocultas reservan el ancho de la más larga; el script suma el texto neutro -->
+                  <!-- Opciones ocultas apiladas: reservan el ancho de la más larga -->
                   <span class="area-ventana">
                     {areas.map((area) => (
                       <span class="area-medida" aria-hidden="true">{area === 'otra cosa' ? `${area}:` : area}</span>
@@ -171,7 +171,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     display: none;
   }
 
-  /* Frases sin espacio entre filas; el ancho lo marca la fila del área con su valor más largo */
+  /* El ancho lo marca la fila del área */
   .contacto-frases {
     width: fit-content;
     max-width: 100%;
@@ -190,7 +190,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     padding-bottom: calc(var(--space-8) + var(--text-sm) * 1.4);
   }
 
-  /* Cambio de opción: la fila pasa de su alto anterior al nuevo (alturas que mide el script) */
+  /* Alto animado; las alturas las mide el script */
   .frase-area.animando-alto {
     overflow: clip;
     transition: height var(--subrayado-duracion) var(--curva-suave);
@@ -205,7 +205,6 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     gap: var(--space-32);
   }
 
-  /* Si la frase y el ancho mínimo del campo no entran en la línea, el campo baja a todo el ancho */
   .frase {
     width: 100%;
     display: flex;
@@ -243,7 +242,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     flex-direction: column;
   }
 
-  /* Ayuda dentro del campo, apoyada sobre la línea; desaparece al escribir */
+  /* Ayuda dentro del campo */
   .campo-control {
     position: relative;
     display: flex;
@@ -270,7 +269,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     box-shadow: 0 1px 0 currentColor;
   }
 
-  /* Interletra de las frases solo con un valor real (clase del script); vacío queda normal y la vista previa del autocompletado no la hereda */
+  /* Solo con valor real, para que la vista previa del autocompletado no herede la interletra */
   .campo input.con-valor,
   .area-select {
     letter-spacing: -0.06em;
@@ -344,7 +343,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     outline-offset: 3px;
   }
 
-  /* Área: valor en una sola línea; si no entra junto a la frase, baja entero */
+  /* Área: valor en una sola línea */
   .campo-area {
     flex: 0 1 auto;
     min-width: 0;
@@ -370,7 +369,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     opacity: 0.5;
   }
 
-  /* Ventana del roll: el texto viejo sube y el nuevo entra desde abajo; margen extra para acentos y subrayado */
+  /* Ventana del roll; margen extra para acentos y subrayado */
   .area-ventana {
     display: inline-grid;
     overflow: hidden;
@@ -415,7 +414,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     to { text-decoration-color: currentColor; }
   }
 
-  /* Fila de "otra cosa": aparece con altura y opacidad */
+  /* Fila de "otra cosa" */
   .fila-otra {
     width: 100%;
   }
@@ -509,13 +508,13 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     display: none;
   }
 
-  /* Correo chico, con menor jerarquía; mantiene la distancia que tenía con el botón */
+  /* Correo chico */
   .contacto-alternativa {
     align-self: stretch;
     margin-top: var(--space-32);
   }
 
-  /* Correo a la derecha; su menú se limita al ancho del contenedor y de la pantalla */
+  /* Correo a la derecha */
   .contacto-alternativa :global(.correo-imagen) {
     width: var(--ancho-320);
     margin-left: auto;
@@ -525,7 +524,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     width: 100%;
   }
 
-  /* Celular: la frase arriba y el campo debajo, a todo el ancho */
+  /* Celular */
   @media (max-width: 768px) {
     .contacto-form {
       align-self: stretch;
@@ -698,7 +697,6 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
       { campo: otra, error: () => (otra.disabled || otra.value.trim().length >= 3 ? '' : VACIO) },
     ]
 
-    // Mensaje bajo el campo, con aria-invalid y aria-describedby solo mientras hay error
     const marcar = (campo: HTMLInputElement, mensaje: string) => {
       const error = form.querySelector<HTMLElement>(`#error-${campo.id}`)
       if (!error) return
@@ -725,11 +723,9 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
       })
     })
 
-    // Área: gris con el texto neutro y luego cada tema; el ciclo vuelve al gris
     const opciones: string[] = JSON.parse(areaBoton.dataset.areas ?? '[]')
     let posicion = -1
 
-    // Texto neutro: visible al inicio y sumado a las medidas que reservan el ancho
     const medidaNeutra = document.createElement('span')
     medidaNeutra.className = 'area-medida'
     medidaNeutra.setAttribute('aria-hidden', 'true')
@@ -738,7 +734,6 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     const textoInicial = areaVentana.querySelector<HTMLElement>('.area-texto')
     if (textoInicial) textoInicial.textContent = TEXTO_NEUTRO
 
-    // Texto nuevo desde abajo y el viejo hacia arriba; el subrayado del nuevo aparece con un fundido
     const mostrarTexto = (texto: string) => {
       const nuevo = document.createElement('span')
       nuevo.className = 'area-texto nuevo'
@@ -768,7 +763,6 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 
     const visible = (pos: number) => (pos < 0 ? TEXTO_NEUTRO : etiqueta(opciones[pos]))
 
-    // Alto de la fila del área en celular: se mide antes y después del cambio, y se anima entre los dos
     const movil = window.matchMedia('(max-width: 768px)')
     const filaArea = areaBoton.closest<HTMLElement>('.frase-area')
     const terminarAlto = () => {
@@ -812,7 +806,6 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
       )
       areaAviso.textContent = elegido ? valor : `${TEXTO_NEUTRO}, sin elegir`
 
-      // Campo de "otra cosa": visible solo con ese tema; al salir se vacía
       const conOtra = valor === AREA_OTRA
       filaOtra.classList.toggle('visible', conOtra)
       otra.disabled = !conOtra
@@ -826,7 +819,6 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 
     areaBoton.setAttribute('aria-label', `Quiero hablar de: ${TEXTO_NEUTRO} (sin elegir). Tocá para elegir un tema`)
 
-    // Mensaje en una línea, con una oración por dato
     const conPunto = (texto: string) => (/[.!?]$/.test(texto) ? texto : `${texto}.`)
     const armarMensaje = () => {
       const opcion = posicion < 0 ? TEXTO_NEUTRO : opciones[posicion]
@@ -847,7 +839,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
       aplicar(((posicion + 1 + paso + total) % total) - 1)
     }
 
-    // Clic o toque: siguiente; con Shift, anterior. El teclado se maneja aparte
+    // Con Shift, anterior; el teclado se maneja aparte
     areaBoton.addEventListener('click', (e) => {
       if (e.detail === 0) return
       avanzar(e.shiftKey ? -1 : 1)

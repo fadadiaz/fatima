@@ -1,7 +1,6 @@
 ---
 // Visor de imágenes a pantalla completa (galería y proyectos); la lógica está en scripts/visor.ts
 interface Props {
-  // Nombre del proyecto como enlace, a la izquierda de la barra
   conTitulo?: boolean
 }
 
@@ -67,15 +66,14 @@ const { conTitulo = false } = Astro.props
     }
   }
 
-  /* Caja de una imagen según su proporción (--ratio = ancho / alto): la mayor que entra en el máximo */
+  /* Caja de cada imagen según --ratio (ancho / alto) */
   .visor-medio,
   .visor-medio :global(.visor-capa) {
     width: min(var(--visor-ancho-max), calc(var(--visor-alto-max) * var(--ratio, 1)));
     aspect-ratio: var(--ratio, 1);
   }
 
-  /* Contenedor con la caja de la imagen actual; se anima al abrir y cerrar solo con transform.
-     El centrado usa translate, así no se pisa con el transform de las animaciones */
+  /* Centrado con translate para no pisar el transform de las animaciones */
   .visor-medio {
     position: absolute;
     left: 50%;
@@ -85,7 +83,7 @@ const { conTitulo = false } = Astro.props
     user-select: none;
   }
 
-  /* Capas apiladas en el centro, cada una con su caja; adentro, miniatura y versión grande, o el video */
+  /* Capas apiladas en el centro */
   .visor-medio :global(.visor-capa) {
     position: absolute;
     left: 50%;

@@ -99,7 +99,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     user-select: none;
   }
 
-  /* La separación crece con el tamaño del nombre y no baja de 8px */
   .areas-descripcion {
     position: absolute;
     top: 100%;
@@ -128,7 +127,7 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     visibility: visible;
   }
 
-  /* Palabras que suben desde una máscara (nombre y descripción); el script lee las duraciones de la descripción */
+  /* Duraciones que también lee el script */
   .areas-item {
     --descripcion-entrada: 500ms;
     --descripcion-salida: 350ms;
@@ -166,7 +165,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     filter: blur(15px);
   }
 
-  /* Las etiquetas también abren y cierran la descripción */
   .tag-item .btn-tag {
     cursor: pointer;
   }
@@ -210,7 +208,7 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     list-style: none;
   }
 
-  /* Etiquetas repartidas por toda la pantalla del área, visibles solo con el área enfocada */
+  /* Etiquetas esparcidas por el área */
   @media (hover: hover) and (min-width: 769px) {
     :global(.js) .areas-item {
       position: relative;
@@ -283,7 +281,7 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     }
   }
 
-  /* Reparto en celular, activo cuando el script ya calculó las posiciones */
+  /* Reparto en celular */
   @media (max-width: 768px), (hover: none) {
     .areas-item.esparcido {
       position: relative;
@@ -627,7 +625,7 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
 
   const mediaNombreAjustado = window.matchMedia('(min-width: 800px)')
 
-  // Ancho del contenedor del nombre: la línea más larga, para alinear la descripción a su borde derecho
+  // Ancho de la línea más larga, para alinear la descripción a su borde
   function medirNombre(area: HTMLElement) {
     const contenedor = area.querySelector<HTMLElement>('.areas-nombre')
     const nombre = area.querySelector<HTMLElement>('.areas-categoria')
@@ -694,7 +692,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     area.style.setProperty('--tags-desplazamiento', `${configEnfoque.desplazamiento}px`)
   })
 
-  // Área enfocada: la que cruza la banda central de la ventana, o la que recibe el foco del teclado
   let enfocada: HTMLElement | null = null
   const enBanda: HTMLElement[] = []
 
@@ -777,7 +774,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     const altoAntes = area.style.marginBottom
 
     if (abrir) {
-      // Las palabras vuelven abajo sin transición antes de subir
       area.classList.remove('cerrando')
       void descripcion.offsetWidth
       area.classList.add('abierta')
