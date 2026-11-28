@@ -11,8 +11,8 @@ import NavSecundario from '../components/NavSecundario.astro'
   <div class="pantalla-gracias bg-green">
     <NavSecundario bg="bg-green" />
     <main class="gracias min-padding">
-      <h1>Gracias</h1>
-      <p>Listo, recibí tu mensaje. Te respondo pronto.</p>
+      <h1>mensaje enviado</h1>
+      <p>te respondo en breve</p>
     </main>
   </div>
 </Layout>
@@ -26,9 +26,10 @@ import NavSecundario from '../components/NavSecundario.astro'
 
   .gracias {
     flex: 1;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--space-16);
-    padding-block: var(--space-48);
+    padding-block: 0;
+    letter-spacing: -0.06em;
   }
 
   .gracias p {
