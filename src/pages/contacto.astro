@@ -576,6 +576,31 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     line-height: 1.2;
   }
 
+  /* Titileo de la línea y la ayuda de los campos vacíos, solo escritorio con mouse */
+  @media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* Cinco ciclos como máximo: pausa automática por accesibilidad */
+    :global(.js) .campo-control:not(.quieto):has(> input:placeholder-shown) {
+      animation: titileo 2400ms ease-in-out 5;
+    }
+
+    :global(.js) .campo-control:not(.quieto):has(> #correo:placeholder-shown) {
+      animation-delay: 600ms;
+    }
+
+    /* "otra" titila solo con la fila visible */
+    :global(.js) .fila-otra:not(.visible) .campo-control:has(> input) {
+      animation: none;
+    }
+
+    :global(.js) .campo-control:not(.quieto):has(> #otra:placeholder-shown) {
+      animation-delay: 1200ms;
+    }
+  }
+
+  @keyframes titileo {
+    50% { opacity: 0.4; }
+  }
+
   /* Correo chico */
   .contacto-alternativa {
     align-self: stretch;
@@ -746,6 +771,16 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
       marcarValor(campo)
       campo.addEventListener('input', () => marcarValor(campo))
       campo.addEventListener('change', () => marcarValor(campo))
+    })
+
+    // El titileo se corta para siempre con el primer foco, el primer texto o al cumplir sus ciclos
+    ;[nombre, correo, otra].forEach((campo) => {
+      const control = campo.closest<HTMLElement>('.campo-control')
+      if (!control) return
+      const aquietar = () => control.classList.add('quieto')
+      campo.addEventListener('focus', aquietar, { once: true })
+      campo.addEventListener('input', aquietar, { once: true })
+      control.addEventListener('animationend', aquietar, { once: true })
     })
 
     // Anuncio en la región aria-live; se vacía antes para repetir un mismo mensaje
