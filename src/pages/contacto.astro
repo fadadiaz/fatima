@@ -500,9 +500,13 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
   }
 
   @media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    /* Cinco ciclos como máximo: pausa automática por accesibilidad */
+    /* Seis ciclos como máximo: pausa automática por accesibilidad */
     :global(.js) .campo-control:not(.quieto):has(> input:placeholder-shown) {
-      animation: titileo 1400ms ease-in-out 5;
+      animation: titileo 1400ms ease-in-out 6;
+    }
+
+    :global(.js) .area-boton[data-estado='sin-elegir']:not(.quieto) {
+      animation: titileo-area 1400ms ease-in-out 1800ms 6;
     }
 
     :global(.js) .campo-control:not(.quieto):has(> #correo:placeholder-shown) {
@@ -520,6 +524,10 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 
   @keyframes titileo {
     50% { opacity: 0.1; }
+  }
+
+  @keyframes titileo-area {
+    50% { opacity: 0.15; }
   }
 
   /* Correo chico */
@@ -827,7 +835,12 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
       return oraciones.join(' ')
     }
 
+    areaBoton.addEventListener('animationend', (e) => {
+      if (e.target === areaBoton) areaBoton.classList.add('quieto')
+    })
+
     const avanzar = (paso: number) => {
+      areaBoton.classList.add('quieto')
       const total = opciones.length + 1
       aplicar(((posicion + 1 + paso + total) % total) - 1)
     }

@@ -588,7 +588,7 @@ button {
 /* Título en Space Grotesk con letras sueltas en Schoolbell (TextoManuscrito); sin negrita sintética */
 .subtitulo :is(h1, h2) {
   font-family: var(--font-grotesk);
-  font-size: 1.3rem; /* sin variable en la escala */
+  font-size: 1.1rem; /* sin variable en la escala */
   text-transform: lowercase;
   font-weight: 400;
   font-synthesis: none;
