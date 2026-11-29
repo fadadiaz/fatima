@@ -576,19 +576,19 @@ button {
   gap: var(--space-16);
 }
 
-/* Título en Space Mono con letras sueltas en Schoolbell (TextoManuscrito); sin negrita sintética */
+/* Título en Space Grotesk con letras sueltas en Schoolbell (TextoManuscrito); sin negrita sintética */
 .subtitulo :is(h1, h2) {
-  font-family: var(--font-mono);
+  font-family: var(--font-grotesk);
   font-size: 1.3rem; /* sin variable en la escala */
   text-transform: lowercase;
   font-weight: 400;
   font-synthesis: none;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
-/* Letra manuscrita suelta, sin cambiar la altura de la línea */
+/* Letra manuscrita suelta, sin cambiar la altura de la línea; 1.068em sale de Figma (19,73 / 18,47) */
 .manuscrita {
   font-family: var(--font-alt);
-  font-size: 1.15em;
+  font-size: 1.068em;
   line-height: 0;
 }
