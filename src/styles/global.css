@@ -408,6 +408,15 @@ button {
   color: var(--btn-fg);
 }
 
+/* BOTON EN CURSIVA: la caja de cada letra recorta solo en vertical, para no cortar la inclinación */
+.btn-cursiva {
+  font-style: italic;
+}
+
+.btn-cursiva .roll-letra {
+  overflow: visible clip;
+}
+
 /* BOTON GRANDE: el doble de las medidas de .btn */
 .btn.btn-xl {
   font-size: var(--text-2xl);
