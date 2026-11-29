@@ -431,7 +431,7 @@ button {
   line-height: var(--text-2-5xl);
   min-height: var(--space-64);
   border-width: 0;
-  padding-inline: var(--space-16);
+  padding-inline: var(--space-24);
   gap: var(--space-8);
 }
 
