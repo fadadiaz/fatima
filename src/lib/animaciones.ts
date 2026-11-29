@@ -38,7 +38,6 @@ async function armar() {
   return mapa
 }
 
-// Catálogo por nombre de archivo sin extensión (por ejemplo "vinilos-pag-3"); se arma una vez por build
 export function animacionesConVideo() {
   catalogo ??= armar()
   return catalogo

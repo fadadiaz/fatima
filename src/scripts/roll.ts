@@ -1,5 +1,3 @@
-// Text roll por letra en los botones .btn interactivos
-
 const crear = (clase: string, contenido?: string | Node) => {
   const span = document.createElement('span')
   span.className = clase
@@ -7,7 +5,6 @@ const crear = (clase: string, contenido?: string | Node) => {
   return span
 }
 
-// Elemento de la ola: una caja que recorta, con la copia 1 en su lugar y la copia 2 debajo
 const letra = (indice: number, original: string | Node, copia: string | Node) => {
   const caja = crear('roll-letra')
   caja.style.setProperty('--l', String(indice))
@@ -46,7 +43,6 @@ export function prepararRoll(boton: HTMLElement) {
 
   procesar(boton)
 
-  // Corchetes como primer y último elemento de la ola, en lugar del ::before y ::after
   if (conCorchetes) {
     const izquierdo = grupo('roll roll-corchete')
     izquierdo.append(letra(0, '[', '['))

@@ -58,7 +58,6 @@ const disponibles = proyectos
   })
   .sort((a, b) => a.ruta.localeCompare(b.ruta))
 
-// Orden mezclado con semilla, evitando dos imágenes seguidas del mismo proyecto cuando se puede
 const azar = crearAleatorio(SEMILLA_ORDEN)
 const mezcla = disponibles
   .map((foto) => ({ foto, clave: azar() }))
@@ -70,7 +69,6 @@ while (mezcla.length) {
   const anterior = orden.at(-1)?.proyecto
   const restantes = (id: string) => mezcla.filter((foto) => foto.proyecto === id).length
   const candidatas = mezcla.filter((foto) => foto.proyecto !== anterior)
-  // Primero el proyecto con más imágenes pendientes, para que no queden juntas al final
   const elegida = candidatas.length
     ? candidatas.reduce((mejor, foto) => (restantes(foto.proyecto) > restantes(mejor.proyecto) ? foto : mejor))
     : mezcla[0]
@@ -82,10 +80,8 @@ while (mezcla.length) {
 const fotos = await Promise.all(
   orden.map(async (foto) => {
     const animacion = /\.gif$/i.test(foto.ruta) ? await analizarAnimacion(foto.ruta) : null
-    // Las animaciones con video no generan versión animada grande: el visor usa el MP4
     const video = /\.gif$/i.test(foto.ruta) ? await animacionDe(foto.ruta) : null
     if (video) {
-      // Transformación mínima: Astro borra de dist/ el GIF original solo si lo transformó alguna vez (leer .src la registra)
       void (await getImage({ src: foto.imagen, width: 1, format: 'png' })).src
       return {
         ...foto,
@@ -99,7 +95,6 @@ const fotos = await Promise.all(
       }
     }
     const grande = await getImage({ src: foto.imagen, width: 1600 })
-    // Versión para el zoom: la mayor de los proyectos, o el original si es más chico (los GIF usan la grande)
     const zoom = /\.gif$/i.test(foto.ruta)
       ? null
       : (await getImage({ src: foto.imagen, widths: [ANCHO_ZOOM], sizes: '100vw', quality: CALIDAD_PROYECTO })).srcSet.values.at(-1)
@@ -127,7 +122,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
   <main>
     <h1 class="solo-lectores">Galería</h1>
 
-    <!-- Mosaico: respaldo sin JavaScript o con movimiento reducido, y fuente de datos del lienzo -->
     <section class="galeria" aria-label="Imágenes de los proyectos">
       {fotos.map((foto, i) => (
         <button
@@ -265,7 +259,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     will-change: transform;
   }
 
-  /* La caja de cada foto mide lo mismo que su imagen */
   .lienzo :global(.lienzo-foto) {
     position: absolute;
     display: block;
@@ -274,7 +267,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     transition: opacity 400ms ease;
   }
 
-  /* Fotos atenuadas detrás del visor abierto */
   .lienzo.atenuado :global(.lienzo-foto) {
     opacity: var(--visor-opacidad-fondo);
   }
@@ -348,7 +340,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)')
   const movil = window.matchMedia('(max-width: 768px)')
 
-  // Videos de las animaciones: con movimiento reducido o ahorro de datos, solo el póster
   const ahorroDeDatos = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
   const conVideo = !movimientoReducido.matches && !ahorroDeDatos
   const VIDEOS_EN_LIENZO = 2 // reproducciones simultáneas como máximo
@@ -395,7 +386,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
 
   const limitar = (valor: number, min: number, max: number) => Math.min(max, Math.max(min, valor))
 
-  // Foto del lienzo hacia la que vuelve la imagen al cerrar: la de origen o la más cercana con la misma imagen
   function destinoDeCierre(indice: number, origen: HTMLElement | null) {
     if (!lienzo || !capa) return null
     const marco = lienzo.getBoundingClientRect()
@@ -445,7 +435,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
   })
   const abierto = () => visor?.abierto() ?? false
 
-  // Mosaico con movimiento reducido: mismo visor, sin animaciones
   mosaico.forEach((boton, i) => {
     boton.dataset.indice = String(i)
     boton.addEventListener('click', () => visor?.abrir(boton, i))
@@ -494,7 +483,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     const indice = indiceDeCelda(col, fila)
     const dato = datos[indice]
     const alto = (medidas.ancho * dato.alto) / dato.ancho
-    // Desfase vertical determinista dentro de la celda: columnas escalonadas que nunca se tocan
     const desfase = crearAleatorio(CONFIG.semilla + col * 7919 + fila * 104729)() * (medidas.altoMax - alto)
 
     const boton = document.createElement('button')
@@ -510,7 +498,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     })
 
     if (dato.video && conVideo) {
-      // Animación pesada: video con póster; el MP4 lo asigna gestionarVideos
       const video = document.createElement('video')
       video.className = 'lienzo-video'
       video.dataset.src = dato.video
@@ -562,7 +549,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
         fotosLienzo.set(clave, foto)
       }
     }
-    // La foto enfocada y la de origen del visor no se destruyen
     const origen = visor?.origen()
     fotosLienzo.forEach((foto, clave) => {
       if (vigentes.has(clave) || foto === document.activeElement || foto === origen) return
@@ -574,7 +560,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     gestionarVideos()
   }
 
-  // Solo los videos más cercanos al centro tienen MP4
   function gestionarVideos() {
     if (!capa || !conVideo || !gsap) return
     const videos = [...capa.querySelectorAll<HTMLVideoElement>('video.lienzo-video')]
@@ -639,7 +624,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
   }
 
   function pedir() {
-    // Sin GSAP el lienzo no está activo
     if (animando || !capa || !gsap) return
     animando = true
     requestAnimationFrame(cuadro)
@@ -656,7 +640,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     if (enfocada) fotosLienzo.get(enfocada)?.focus({ preventScroll: true })
   }
 
-  // Aparición sin parpadeo: cuando las fotos de la primera pantalla están decodificadas, o al tiempo máximo
   function aparecer() {
     if (!lienzo) return
     const marco = lienzo.getBoundingClientRect()
@@ -679,7 +662,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
       CustomEase.create('mascara', '0.165, 0.84, 0.44, 1')
       gsap = motor
     } catch {
-      // Sin GSAP: queda el mosaico
       lienzo.remove()
       document.querySelector<HTMLElement>('.galeria')?.style.setProperty('display', 'grid')
       document.body.classList.remove('sin-scroll')
@@ -740,7 +722,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
     window.addEventListener('pointercancel', soltar)
     lienzo.addEventListener('dragstart', (e) => e.preventDefault())
 
-    // Rueda: vertical con el mouse, las dos direcciones con el trackpad y horizontal con Shift
     let ruedaVelocidadX = 0
     let ruedaVelocidadY = 0
     let ruedaTiempo = 0
@@ -791,7 +772,6 @@ const altoMiniatura = (foto: (typeof fotos)[number]) => Math.round((MINIATURA * 
       pedir()
     })
 
-    // Una foto enfocada fuera de pantalla se trae al centro
     lienzo.addEventListener('focusin', (e) => {
       const foto = (e.target as HTMLElement).closest<HTMLElement>('.lienzo-foto')
       if (!foto || !foto.matches(':focus-visible') || abierto()) return

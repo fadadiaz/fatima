@@ -9,9 +9,7 @@ const { conTitulo = false } = Astro.props
 
 <dialog class="visor" aria-label="Visor de imágenes">
   <div class="visor-fondo"></div>
-  <!-- Las capas (imagen o video) las crea scripts/visor.ts -->
   <div class="visor-medio"></div>
-  <!-- autofocus: la imagen también es enfocable y queda antes en el orden -->
   <button type="button" class="subrayado visor-control visor-cerrar" autofocus>cerrar</button>
   <div class="visor-barra">
     {conTitulo && <p class="visor-proyecto"><a class="visor-titulo" href="/proyectos"></a></p>}
@@ -29,7 +27,6 @@ const { conTitulo = false } = Astro.props
   }
 
   .visor {
-    /* Caja máxima de la imagen abierta; cada imagen la llena según su proporción */
     --visor-ancho-max: 86vw;
     --visor-alto-max: 80svh;
     position: fixed;
@@ -50,7 +47,6 @@ const { conTitulo = false } = Astro.props
     background: transparent;
   }
 
-  /* Desenfoque de todo lo que queda detrás, menú incluido */
   .visor-fondo {
     position: fixed;
     inset: 0;
@@ -59,7 +55,6 @@ const { conTitulo = false } = Astro.props
     backdrop-filter: blur(15px);
   }
 
-  /* Respaldo sin backdrop-filter: fondo del sitio semitransparente */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .visor-fondo {
       background-color: color-mix(in srgb, var(--fa-white) 85%, transparent);
@@ -83,7 +78,6 @@ const { conTitulo = false } = Astro.props
     user-select: none;
   }
 
-  /* Capas apiladas en el centro */
   .visor-medio :global(.visor-capa) {
     position: absolute;
     left: 50%;
@@ -109,7 +103,6 @@ const { conTitulo = false } = Astro.props
     opacity: 1;
   }
 
-  /* Zoom: solo las imágenes; los videos no se amplían */
   .visor-medio :global(.visor-capa) {
     cursor: zoom-in;
     touch-action: none;
@@ -178,7 +171,6 @@ const { conTitulo = false } = Astro.props
     padding: var(--space-24) var(--space-48);
   }
 
-  /* El enlace queda inline dentro del párrafo, con su subrayado por línea */
   .visor-proyecto {
     flex: 0 0 60%;
     padding-right: var(--space-24);

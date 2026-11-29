@@ -4,7 +4,6 @@ interface Props {
 }
 const { bg = 'bg-orange' } = Astro.props
 const ruta = Astro.url.pathname.replace(/\/$/, '') || '/'
-// Sobre fondo verde (contacto y gracias) el hover es verde oscuro
 const hover = bg === 'bg-green' ? 'btn-green-alt' : 'btn-pink'
 
 // Página actual: 'page' en la página exacta, 'true' en sus subpáginas
@@ -162,7 +161,6 @@ const id = `menu-${Math.random().toString(36).slice(2, 8)}`
       if (e.key === 'Escape' && menu.classList.contains('is-open')) cerrar()
     })
 
-    // En escritorio el menú plegable no se muestra: se cierra sin mover el foco
     escritorio.addEventListener('change', (e) => {
       if (e.matches && menu.classList.contains('is-open')) cerrar(false)
     })

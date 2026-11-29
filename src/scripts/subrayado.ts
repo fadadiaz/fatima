@@ -1,5 +1,3 @@
-// Separa cada .subrayado en sus líneas reales (.sub-linea) para animarlas una tras otra
-
 function partir(elemento: HTMLElement) {
   const texto = elemento.dataset.texto ?? elemento.textContent ?? ''
   elemento.dataset.texto = texto
@@ -8,7 +6,6 @@ function partir(elemento: HTMLElement) {
   const nodo = elemento.firstChild
   if (!nodo) return
 
-  // Top de cada palabra, medido con un rango sobre el texto
   const rango = document.createRange()
   const lineas: { inicio: number; fin: number; arriba: number }[] = []
   for (const palabra of texto.matchAll(/\S+/g)) {

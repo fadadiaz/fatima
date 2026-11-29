@@ -1,4 +1,3 @@
-// Palabras dentro de una máscara, con su posición en --p; los espacios originales se conservan (saltos con pre-line)
 export function enmascarar(elemento: HTMLElement) {
   const partes = (elemento.textContent ?? '').trim().split(/(\s+)/)
   elemento.replaceChildren()

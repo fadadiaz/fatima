@@ -1,4 +1,3 @@
-// Entrada por palabras de los bloques con data-entrada-palabras, una sola vez
 import { enmascarar } from './mascara'
 
 // Altura de la ventana, en porcentaje, que debe alcanzar el borde superior del bloque

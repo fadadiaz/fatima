@@ -1,4 +1,3 @@
-// Pósters estáticos de las animaciones (galería y videos), generados en el build con sharp
 import sharp from 'sharp'
 import { join } from 'node:path'
 
@@ -62,7 +61,6 @@ async function analizar(archivo: string, nombre: string): Promise<InfoAnimacion>
 
   const poster = await sharp(archivo, { page: cuadro }).resize({ width: ancho }).webp({ quality: 80 }).toBuffer()
   const alto = Math.round((ancho * (meta.pageHeight ?? meta.height ?? ancho)) / (meta.width ?? ancho))
-  // El póster se genera para toda animación (también la usan los videos); "pesada" decide si la galería lo muestra
   return {
     pesada: miniatura.length > UMBRAL_ANIMADA,
     cuadros,
@@ -75,7 +73,6 @@ async function analizar(archivo: string, nombre: string): Promise<InfoAnimacion>
   }
 }
 
-// Análisis de una animación por su ruta del glob (/src/assets/...); se calcula una sola vez por build
 export function analizarAnimacion(ruta: string) {
   const nombre = ruta.split('/').pop() ?? ruta
   if (!cache.has(ruta)) {

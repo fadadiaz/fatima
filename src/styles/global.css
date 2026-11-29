@@ -507,7 +507,6 @@ button {
   font-size: var(--text-base);
   font-style: normal;
   font-weight: 400;
-  /* Bloque para que el .subrayado interno fluya inline, con una línea por renglón */
   display: block;
   /* Mayúsculas sin descendentes: subrayado más cerca para no tocar los acentos del renglón siguiente */
   --subrayado-separacion: 0.04em;

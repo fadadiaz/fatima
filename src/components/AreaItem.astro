@@ -47,7 +47,6 @@ interface Props {
 
 const { texto, descripcion, tags } = Astro.props
 
-// Identificador propio para vincular el nombre con su descripción
 const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
 ---
 
@@ -155,12 +154,10 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     }
   }
 
-  /* Espacio extra debajo del área cuando la descripción no entra */
   .areas-item {
     transition: margin-bottom 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Etiquetas desenfocadas mientras la descripción del área está abierta */
   .areas-item.abierta .tag-item {
     filter: blur(15px);
   }
@@ -316,7 +313,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
       display: none;
     }
 
-    /* Aparición escalonada después del nombre, una sola vez */
     .areas-item.esparcido.aparicion .tag-item li {
       opacity: 0;
     }
@@ -398,7 +394,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
   const limitar = (valor: number, min: number, max: number) =>
     min > max ? (min + max) / 2 : Math.min(max, Math.max(min, valor))
 
-  // Reparte las etiquetas; devuelve false si alguna no entró
   function repartir(area: HTMLElement, indice: number, config: Config, movil: boolean) {
     const items = [...area.querySelectorAll<HTMLElement>('.tag-item li')]
     const max = config.maxEtiquetas ?? items.length
@@ -491,7 +486,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     const desX = (semilla() - 0.5) * celdaW * 0.5 * config.dispersion
     const desY = (semilla() - 0.5) * celdaH * 0.5 * config.dispersion
 
-    // Arriba y abajo nunca se corta; a los costados, solo con sangrado
     const libre = (c: Caja, puestas: Caja[], sangra = false) => {
       const margen = config.sangrado * 2 * c.mx
       const horizontal = sangra
@@ -614,7 +608,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     area.style.setProperty('--alto-movil', `${alto}svh`)
     area.style.minHeight = ''
 
-    // En celular todas las etiquetas se ven: si no entran, el área crece
     for (let i = 0; i < CRECIMIENTOS_MOVIL; i++) {
       if (repartir(area, indice, config, true)) break
       area.style.minHeight = `${Math.ceil(area.clientHeight * 1.15)}px`
@@ -625,7 +618,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
 
   const mediaNombreAjustado = window.matchMedia('(min-width: 800px)')
 
-  // Ancho de la línea más larga, para alinear la descripción a su borde
   function medirNombre(area: HTMLElement) {
     const contenedor = area.querySelector<HTMLElement>('.areas-nombre')
     const nombre = area.querySelector<HTMLElement>('.areas-categoria')
@@ -699,7 +691,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     if (area === enfocada) return
     if (enfocada) {
       window.clearTimeout(Number(enfocada.dataset.esperaEtiquetas))
-      // En celular las etiquetas no se ocultan al salir
       if (mediaEscritorio.matches) enfocada.classList.remove('etiquetas-visibles')
     }
     enfocada = area
@@ -752,7 +743,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     area.style.marginBottom = extra > 0 ? `${extra}px` : ''
   }
 
-  // Duración de la descripción con el escalonado, según las variables CSS del área
   const duracionTotal = (area: HTMLElement, abrir: boolean) => {
     if (movimientoReducido.matches) return 0
     const estilo = getComputedStyle(area)

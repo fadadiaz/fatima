@@ -24,7 +24,6 @@ const slides = (
         .filter(([ruta]) => ruta.startsWith(prefijo))
         .map(async ([ruta, modulo]) => ({
           imagen: modulo.default,
-          // Las animaciones pesadas con MP4 se muestran como video, sin versión animada en WebP
           animacion: /\.gif$/i.test(ruta) && (await animacionDe(ruta)) ? (ruta.split('/').pop() ?? ruta) : null,
           href: `/proyectos/${proyecto.id}`,
           titulo: proyecto.data.titulo,
@@ -45,7 +44,6 @@ const slides = (
         )}
       </a>
     ))}
-    {/* Copia para el bucle, fuera del tabulado y de los lectores de pantalla */}
     {slides.map((slide) => (
       <a href={slide.href} class="slide slide-copia" aria-hidden="true" tabindex="-1">
         {slide.animacion ? (
@@ -63,10 +61,8 @@ const slides = (
     width: 100%;
     /* clip en lugar de hidden: el foco no desplaza el contenedor por su cuenta */
     overflow: clip;
-    /* Espacio para que el foco de las imágenes no quede recortado */
     padding-block: 5px;
     margin-block: -5px;
-    /* El gesto horizontal mueve el slider; el vertical sigue desplazando la página */
     touch-action: pan-y;
     cursor: grab;
   }
@@ -132,7 +128,6 @@ const slides = (
     let recorrido = 0
     let bloquearClic = false
 
-    // Largo de una vuelta: distancia entre la primera imagen y su copia
     const medirPeriodo = () => {
       periodo = Math.max(1, primeraCopia.offsetLeft - primeras[0].offsetLeft)
     }
@@ -170,7 +165,6 @@ const slides = (
       if (visible && !antes) arrancar()
     }).observe(contenedor)
 
-    // Las imágenes cargan de a poco: el largo de la vuelta se recalcula
     new ResizeObserver(medirPeriodo).observe(carril)
     medirPeriodo()
 
@@ -214,7 +208,6 @@ const slides = (
     })
 
     function soltar(e: PointerEvent) {
-      // El foco que deja el clic o el toque no pausa el slider
       enfocado = false
       if (!arrastrando || e.pointerId !== punteroId) return
       arrastrando = false
@@ -227,7 +220,6 @@ const slides = (
     contenedor.addEventListener('pointerup', soltar)
     contenedor.addEventListener('pointercancel', soltar)
 
-    // Después de arrastrar, el clic no abre el enlace
     contenedor.addEventListener(
       'click',
       (e) => {

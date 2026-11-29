@@ -1,6 +1,4 @@
 ---
-// Correo grande con subrayado y menú de enviar y copiar (pie y contacto)
-
 const TEXTO_ENVIAR = 'enviar email'
 const TEXTO_COPIAR = 'copiar email'
 const TEXTO_COPIADO = 'copiado'
@@ -10,7 +8,6 @@ const correo = 'hola@fatima.com.ar'
 // Subrayado en las medidas del SVG del correo (viewBox 1798 × 165), con el corte bajo la arroba
 const linea = { y: 146.8, alto: 9.5, corteInicio: 399.75, corteFin: 515.75, ancho: 1798 }
 
-// Identificador propio para vincular el correo con sus opciones
 const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
 ---
 
@@ -49,7 +46,6 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
     position: relative;
 }
 
-/* El contenedor toma el tamaño del SVG para que el subrayado coincida siempre */
 .correo-imagen {
     display: block;
     position: relative;
@@ -57,7 +53,6 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
     max-width: 100%;
 }
 
-/* Sin JavaScript, el correo es un enlace mailto */
 .correo-boton,
 :global(.js) .correo-enlace {
     display: none;
@@ -288,7 +283,6 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
       opciones.style.setProperty('--cola-x', `${cola}px`)
     }
 
-    // Texto original de copiar, repuesto al abrir para que no cambie durante el fundido de salida
     const reponerCopiar = () => {
       window.clearTimeout(espera)
       copiar.style.minWidth = ''
@@ -322,7 +316,6 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
 
     movil.addEventListener('change', () => marcar(false))
 
-    // El botón conserva su ancho para que el panel no cambie de tamaño con el texto nuevo
     copiar.addEventListener('click', async () => {
       if (!movil.matches) copiar.style.minWidth = `${copiar.offsetWidth}px`
       copiar.dataset.estado = 'cambiado'

@@ -18,7 +18,6 @@ export interface ImagenVisor {
 
 export interface OpcionesVisor {
   imagenes: ImagenVisor[]
-  // Con GSAP, la imagen se expande desde su posición; sin GSAP, aparece con un fundido
   motor?: () => Gsap | null
   // Elemento hacia el que vuelve la imagen al cerrar (solo con GSAP)
   destinoDeCierre?: (indice: number, origen: HTMLElement | null) => HTMLElement | null
@@ -59,7 +58,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     const capa = document.createElement('div')
     capa.className = 'visor-capa'
     capa.style.setProperty('--ratio', proporcion(dato))
-    // Sin zoom en las animaciones, también cuando muestran solo el póster
     if (dato.video) capa.classList.add('visor-capa-video')
 
     if (dato.video && !movimientoReducido.matches) {
@@ -96,7 +94,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     return capa
   }
 
-  // Espera a que la capa pueda mostrarse (miniatura decodificada o primer cuadro del video), como máximo ESPERA_DECODIFICACION
   function lista(capa: HTMLElement) {
     const tope = new Promise((resolver) => window.setTimeout(resolver, ESPERA_DECODIFICACION))
     const elemento = capa.firstElementChild
@@ -139,7 +136,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     return motor()?.to(palabrasTitulo(), { yPercent: -120, duration: 0.35, stagger: 0.015, ease: 'power3.in' }) ?? null
   }
 
-  // Desplazamiento y escala que llevan el contenedor desde su caja hasta otra (solo transform)
   function haciaCaja(caja: DOMRect) {
     const actual = medio!.getBoundingClientRect()
     return {
@@ -149,7 +145,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     }
   }
 
-  // Zoom solo con transform, sin tocar el layout
   let zoom = { activo: false, escala: 1, x: 0, y: 0 }
   let arrastre: { puntero: number; x: number; y: number; desdeX: number; desdeY: number; movio: boolean } | null = null
   let ignorarClic = false
@@ -158,7 +153,6 @@ export function crearVisor(opciones: OpcionesVisor) {
   const tiempoZoom = () =>
     movimientoReducido.matches ? 0 : parseFloat(getComputedStyle(visor!).getPropertyValue('--duracion-media')) || 400
 
-  // Imagen como botón de zoom; los videos no lo son
   function actualizarBoton() {
     if (!conZoom(capaActual())) {
       ;['role', 'tabindex', 'aria-label', 'aria-pressed'].forEach((atributo) => medio!.removeAttribute(atributo))
@@ -170,7 +164,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     medio!.setAttribute('aria-pressed', String(zoom.activo))
   }
 
-  // La imagen ampliada siempre cubre la pantalla; en el eje en que es más chica, queda centrada
   function encajar(x: number, y: number, escala: number) {
     const caja = medio!.getBoundingClientRect()
     const eje = (valor: number, tamano: number, centro: number, pantalla: number) => {
@@ -205,7 +198,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     capa.append(img)
   }
 
-  // El punto ampliado queda en su lugar salvo para no mostrar bordes; sin punto, desde el centro
   function ampliar(capa: HTMLElement, puntoX?: number, puntoY?: number) {
     const dato = imagenes[indiceActual]
     const caja = medio!.getBoundingClientRect()
@@ -343,7 +335,6 @@ export function crearVisor(opciones: OpcionesVisor) {
     await Promise.all(animaciones.map((animacion) => animacion.finished.catch(() => {})))
     liberar(saliente)
     actualizarBoton()
-    // El contenedor pasa a la caja de la nueva imagen al terminar; no tiene nada visible, así que no se nota
     medio!.style.setProperty('--ratio', proporcion(dato))
     animaciones.forEach((animacion) => animacion.cancel())
     reproducir(entrante)
@@ -353,7 +344,6 @@ export function crearVisor(opciones: OpcionesVisor) {
   function cerrar() {
     if (!abierto || animando) return
     if (zoom.activo) {
-      // Primero sale del zoom, así la imagen vuelve a su lugar con su caja
       animando = true
       reducir(capaActual()).then(() => {
         animando = false
@@ -413,7 +403,6 @@ export function crearVisor(opciones: OpcionesVisor) {
   visor.querySelector('.visor-cerrar')?.addEventListener('click', cerrar)
   fondo.addEventListener('click', cerrar)
 
-  // Clic o toque sobre la imagen: alterna el zoom; sobre un video, cierra
   medio.addEventListener('click', (e) => {
     if (!conZoom(capaActual())) return cerrar()
     if (ignorarClic) {
@@ -467,14 +456,12 @@ export function crearVisor(opciones: OpcionesVisor) {
     alternarZoom()
   })
 
-  // Escape sale del zoom antes de cerrar el visor
   visor.addEventListener('cancel', (e) => {
     e.preventDefault()
     if (zoom.activo) reducir(capaActual())
     else cerrar()
   })
 
-  // Las flechas mueven la vista: la imagen se desliza hacia el lado contrario
   const direcciones: Record<string, [number, number]> = {
     ArrowLeft: [1, 0],
     ArrowRight: [-1, 0],

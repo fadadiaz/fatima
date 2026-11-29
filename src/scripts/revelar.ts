@@ -1,5 +1,3 @@
-// Resaltado de palabras por scroll en los bloques con data-reveal-modo="resaltar"
-
 // Umbrales en porcentaje de la altura de la ventana: inicio para el borde superior, fin para el inferior
 const RESALTADO = {
   inicio: 85,
@@ -12,7 +10,6 @@ interface Resaltado {
   adjuntos: { elemento: HTMLElement; indice: number }[]
 }
 
-// Divide el texto en palabras sin tocar los elementos internos (imágenes, enlaces)
 function partir(contenedor: HTMLElement): Resaltado {
   const palabras: HTMLElement[] = []
   const adjuntos: Resaltado['adjuntos'] = []
@@ -39,7 +36,6 @@ function partir(contenedor: HTMLElement): Resaltado {
         if (hijo.textContent?.trim()) {
           procesar(hijo)
         } else {
-          // Elementos sin texto (como los emojis) siguen a la palabra anterior
           hijo.classList.add('adjunto')
           adjuntos.push({ elemento: hijo, indice: Math.max(0, palabras.length - 1) })
         }

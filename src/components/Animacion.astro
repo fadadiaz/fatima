@@ -1,5 +1,4 @@
 ---
-// Animación pesada como video (ver src/lib/animaciones.ts); sin JavaScript o con movimiento reducido queda el póster
 import { animacionDe } from '../lib/animaciones'
 
 interface Props {
@@ -56,7 +55,6 @@ if (!animacion) throw new Error(`[Animacion] ${nombre} no tiene MP4 en public/an
     videos.forEach((video) => {
       cerca.observe(video)
       visible.observe(video)
-      // Si ya estaba visible cuando se asignó el MP4, arranca al poder reproducirse
       video.addEventListener('loadeddata', () => {
         const caja = video.getBoundingClientRect()
         if (caja.bottom > 0 && caja.top < window.innerHeight) video.play().catch(() => {})

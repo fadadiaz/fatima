@@ -118,7 +118,6 @@ const areas = [
     text-align: center;
   }
 
-  /* Emojis decorativos alineados con el texto, sin agrandar el alto de línea */
   #hero :global(.emoji) {
     display: inline;
     height: 1.05em;
@@ -132,14 +131,11 @@ const areas = [
     vertical-align: 0.1em;
   }
 
-  /* Las etiquetas cortadas por el borde no generan scroll horizontal */
   #areas {
     overflow-x: clip;
-    /* Flecha estándar en toda la sección; el nombre de cada área usa la manito */
     cursor: default;
   }
 
-  /* Botones del encabezado de proyectos, juntos a la derecha */
   .subtitulo-acciones {
     display: flex;
     flex-wrap: wrap;
@@ -174,7 +170,6 @@ const areas = [
 
   const headerHome = document.querySelector<HTMLElement>('.header-home')
   const navFlotante = document.querySelector<HTMLElement>('.nav-flotante')
-  // Menú del hero: los links en escritorio, el botón del menú plegable en celular
   const menusHero = document.querySelectorAll<HTMLElement>('.header-home .nav-full, .header-home .btn-burger')
 
   const ocultar = (elemento: HTMLElement, oculto: boolean) => {
@@ -200,7 +195,6 @@ const areas = [
     aplicar(anterior <= ENTRADA)
     requestAnimationFrame(() => requestAnimationFrame(() => navFlotante.classList.remove('sin-transicion')))
 
-    // Histéresis según la dirección del scroll
     const actualizar = () => {
       pendiente = false
       const borde = headerHome.getBoundingClientRect().bottom
