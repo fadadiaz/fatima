@@ -236,6 +236,7 @@ button {
   font-style: normal;
   font-weight: 400;
   border: var(--space-4) solid var(--color-none);
+  border-radius: 4px;
   text-transform: lowercase;
   display: flex;
   gap: var(--space-4);
@@ -420,8 +421,8 @@ button {
   font-size: var(--text-2xl);
   line-height: var(--text-2-5xl);
   min-height: var(--space-64);
-  border-width: var(--space-8);
-  padding-inline: var(--space-8);
+  border-width: 0;
+  padding-inline: var(--space-16);
   gap: var(--space-8);
 }
 
@@ -480,6 +481,7 @@ button {
   font-style: normal;
   font-weight: 400;
   border: var(--space-4) solid var(--color-none);
+  border-radius: 4px;
   display: flex;
   gap: var(--space-4);
   line-height: var(--text-lg);

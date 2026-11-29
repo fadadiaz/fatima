@@ -272,14 +272,17 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
       const ventana = document.documentElement.clientWidth
       const centro = texto.left + texto.width / 2 - caja.left
 
-      let x: number
-      if (movil.matches) x = (ventana - ancho) / 2 - caja.left
-      else if (e.detail === 0) x = punta.x - ancho / 2
-      else if (punta.x < centro) x = punta.x - borde
-      else x = punta.x - ancho + borde
-
       const margen = medida('--space-16')
       const enVentana = bloque.dataset.limite === 'ventana' && !movil.matches
+      const haciaIzquierda = punta.x - ancho + borde
+
+      let x: number
+      if (movil.matches) x = (ventana - ancho) / 2 - caja.left
+      else if (enVentana) x = haciaIzquierda >= margen - caja.left ? haciaIzquierda : punta.x - borde
+      else if (e.detail === 0) x = punta.x - ancho / 2
+      else if (punta.x < centro) x = punta.x - borde
+      else x = haciaIzquierda
+
       const minimo = enVentana ? margen - caja.left : Math.max(0, -caja.left)
       const maximo = (enVentana ? ventana - margen - caja.left : Math.min(caja.width, ventana - caja.left)) - ancho
       x = Math.max(minimo, Math.min(x, maximo))
