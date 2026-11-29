@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import NavSecundario from '../components/NavSecundario.astro'
 import CorreoGrande from '../components/CorreoGrande.astro'
-import { MENSAJE_ENVIADO } from '../lib/mensajes'
+import MensajeEnviado from '../components/MensajeEnviado.astro'
 
 const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramientas digitales', 'otra cosa']
 ---
@@ -13,7 +13,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
 >
   <div class="pantalla-contacto bg-green">
     <NavSecundario bg="bg-green" />
-    <main class="margin-main">
+    <main class="contacto-principal margin-main">
       <h1 class="solo-lectores">Contacto</h1>
 
       <section class="contacto min-padding">
@@ -106,11 +106,6 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
           </div>
 
           <div class="contacto-acciones">
-            <div class="contacto-exito" hidden>
-              <h1 tabindex="-1">{MENSAJE_ENVIADO.titulo}</h1>
-              <p>{MENSAJE_ENVIADO.texto}</p>
-            </div>
-
             <div class="interruptor">
               <input id="llamada" name="llamada" type="checkbox" value="si" role="switch">
               <label for="llamada">prefiero que hablemos por llamada</label>
@@ -121,7 +116,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
             <p class="contacto-estado" role="status"></p>
 
             <div class="contacto-alternativa">
-              <CorreoGrande />
+              <CorreoGrande limiteVentana />
             </div>
           </div>
 
@@ -131,10 +126,10 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
             <label>No completar: <input name="campo-extra" tabindex="-1" autocomplete="off"></label>
           </p>
         </form>
-
-        <p class="contacto-anuncio solo-lectores" aria-live="polite"></p>
       </section>
     </main>
+    <MensajeEnviado oculto />
+    <p class="contacto-anuncio solo-lectores" aria-live="polite"></p>
   </div>
 </Layout>
 
@@ -163,7 +158,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     gap: var(--space-32);
   }
 
-  .contacto-form.enviado :is(.contacto-frases, .interruptor, .contacto-enviar) {
+  .contacto-principal[hidden] {
     display: none;
   }
 
@@ -475,38 +470,14 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
     display: none;
   }
 
-  /* Mismo mensaje y tamaños que /gracias */
-  .contacto-exito {
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-16);
-    text-align: center;
-  }
-
-  .contacto-exito[hidden] {
-    display: none;
-  }
-
-  .contacto-exito :is(h1, p) {
-    letter-spacing: -0.06em;
-  }
-
-  .contacto-exito p {
-    font-family: var(--font-grotesk);
-    font-size: var(--text-xl);
-    line-height: 1.2;
-  }
-
   @media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    /* Seis ciclos como máximo: pausa automática por accesibilidad */
+    /* Cinco ciclos como máximo: pausa automática por accesibilidad */
     :global(.js) .campo-control:not(.quieto):has(> input:placeholder-shown) {
-      animation: titileo 1400ms ease-in-out 6;
+      animation: titileo 1000ms ease-in-out 5;
     }
 
     :global(.js) .area-boton[data-estado='sin-elegir']:not(.quieto) {
-      animation: titileo-area 1400ms ease-in-out 1800ms 6;
+      animation: titileo-area 1000ms ease-in-out 1800ms 5;
     }
 
     :global(.js) .campo-control:not(.quieto):has(> #correo:placeholder-shown) {
@@ -656,11 +627,12 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
   const areaValor = form?.querySelector<HTMLInputElement>('.area-valor')
   const areaAviso = form?.querySelector<HTMLElement>('.area-aviso')
   const mensaje = form?.querySelector<HTMLInputElement>('.contacto-mensaje')
-  const exito = form?.querySelector<HTMLElement>('.contacto-exito')
+  const principal = form?.closest<HTMLElement>('main')
+  const exito = document.querySelector<HTMLElement>('.mensaje-enviado')
   const exitoTitulo = exito?.querySelector<HTMLElement>('h1')
 
   if (
-    exito && exitoTitulo &&
+    principal && exito && exitoTitulo &&
     form && estado && anuncio && nombre && correo && otra && filaOtra && llamada && enviar &&
     select && areaBoton && areaVentana && areaValor && areaAviso && mensaje
   ) {
@@ -890,7 +862,7 @@ const areas = ['identidad visual', 'diseño web', 'diseño editorial', 'herramie
           body: cuerpo.toString(),
         })
         if (!respuesta.ok) throw new Error(String(respuesta.status))
-        form.classList.add('enviado')
+        principal.hidden = true
         exito.hidden = false
         exitoTitulo.focus()
         anunciar(`${MENSAJE_ENVIADO.titulo}. ${MENSAJE_ENVIADO.texto}`)

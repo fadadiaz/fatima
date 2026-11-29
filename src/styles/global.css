@@ -13,7 +13,6 @@
   --font-grotesk: "Space Grotesk", sans-serif;
   --font-mono: "Space Mono", monospace;
   --font-body: "Work Sans", sans-serif;
-  --font-alt: "Schoolbell", "Comic Sans MS", "Comic Sans", cursive, sans-serif;
 
   --text-sm:   0.875rem;  /* 14px */
   --text-base: 1rem;      /* 16px */
@@ -162,7 +161,6 @@ h2 { font-family: var(--font-grotesk); font-size: var(--text-2xl); text-transfor
 .font-grotesk { font-family: var(--font-grotesk); }
 .font-mono    { font-family: var(--font-mono); }
 .font-body    { font-family: var(--font-body); }
-.font-alt     { font-family: var(--font-alt); font-size: max(21px, 1em); }
 .minusculas { text-transform: lowercase; }
 
 .max-width { width: 100%; max-width: var(--max-width); }
@@ -584,19 +582,11 @@ button {
   gap: var(--space-16);
 }
 
-/* Título en Space Grotesk con letras sueltas en Schoolbell (TextoManuscrito); sin negrita sintética */
 .subtitulo :is(h1, h2) {
   font-family: var(--font-grotesk);
   font-size: 1.1rem; /* sin variable en la escala */
   text-transform: lowercase;
   font-weight: 400;
   font-synthesis: none;
-  letter-spacing: 0;
-}
-
-/* Letra manuscrita suelta, sin cambiar la altura de la línea; 1.068em sale de Figma (19,73 / 18,47) */
-.manuscrita {
-  font-family: var(--font-alt);
-  font-size: 1.068em;
-  line-height: 0;
+  letter-spacing: -0.02em;
 }

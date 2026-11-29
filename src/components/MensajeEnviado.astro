@@ -1,0 +1,39 @@
+---
+import { MENSAJE_ENVIADO } from '../lib/mensajes'
+
+interface Props {
+  oculto?: boolean
+}
+const { oculto = false } = Astro.props
+---
+
+<main class="mensaje-enviado min-padding" hidden={oculto}>
+  <h1 tabindex="-1">{MENSAJE_ENVIADO.titulo}</h1>
+  <p>{MENSAJE_ENVIADO.texto}</p>
+</main>
+
+<style>
+  .mensaje-enviado {
+    flex: 1;
+    align-items: center;
+    gap: var(--space-16);
+    padding-block: 0;
+    letter-spacing: -0.06em;
+    text-align: center;
+  }
+
+  .mensaje-enviado[hidden] {
+    display: none;
+  }
+
+  /* El em heredado se calcula con los 16px del main: cada texto lo recalcula con su tamaño */
+  .mensaje-enviado :is(h1, p) {
+    letter-spacing: -0.06em;
+  }
+
+  .mensaje-enviado p {
+    font-family: var(--font-grotesk);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+</style>

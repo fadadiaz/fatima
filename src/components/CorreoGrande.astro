@@ -1,4 +1,9 @@
 ---
+interface Props {
+  limiteVentana?: boolean
+}
+const { limiteVentana = false } = Astro.props
+
 const TEXTO_ENVIAR = 'enviar email'
 const TEXTO_COPIAR = 'copiar email'
 const TEXTO_COPIADO = 'copiado'
@@ -11,7 +16,7 @@ const linea = { y: 146.8, alto: 9.5, corteInicio: 399.75, corteFin: 515.75, anch
 const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
 ---
 
-<div class="correo">
+<div class="correo" data-limite={limiteVentana ? 'ventana' : undefined}>
   <a class="correo-imagen correo-enlace" href={`mailto:${correo}`}>
     <img alt={correo} src="/correo-link.svg">
   </a>
@@ -273,8 +278,10 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
       else if (punta.x < centro) x = punta.x - borde
       else x = punta.x - ancho + borde
 
-      const minimo = Math.max(0, -caja.left)
-      const maximo = Math.min(caja.width, ventana - caja.left) - ancho
+      const margen = medida('--space-16')
+      const enVentana = bloque.dataset.limite === 'ventana' && !movil.matches
+      const minimo = enVentana ? margen - caja.left : Math.max(0, -caja.left)
+      const maximo = (enVentana ? ventana - margen - caja.left : Math.min(caja.width, ventana - caja.left)) - ancho
       x = Math.max(minimo, Math.min(x, maximo))
       const cola = Math.max(borde, Math.min(punta.x - x, ancho - borde))
 
