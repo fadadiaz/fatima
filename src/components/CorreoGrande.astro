@@ -103,6 +103,7 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
     align-items: center;
     gap: var(--space-8);
     padding: var(--space-4) var(--space-16);
+    border-radius: 4px;
     background-color: var(--fa-white);
     color: var(--fa-black);
     visibility: hidden;
@@ -278,8 +279,8 @@ const idOpciones = `correo-opciones-${Math.random().toString(36).slice(2, 8)}`
 
       let x: number
       if (movil.matches) x = (ventana - ancho) / 2 - caja.left
-      else if (enVentana) x = haciaIzquierda >= margen - caja.left ? haciaIzquierda : punta.x - borde
       else if (e.detail === 0) x = punta.x - ancho / 2
+      else if (enVentana) x = punta.x < centro ? punta.x - ancho / 2 : haciaIzquierda
       else if (punta.x < centro) x = punta.x - borde
       else x = haciaIzquierda
 

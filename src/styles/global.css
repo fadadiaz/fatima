@@ -318,17 +318,26 @@ button {
   display: flex;
 }
 
-/* Margen extra para no recortar acentos ni descendentes, sin cambiar el alto */
+.btn > .roll {
+  align-self: stretch;
+}
+
+/* La caja de cada letra cubre todo el alto del botón, borde incluido: recorta en su borde exterior */
 .roll-letra {
   position: relative;
   overflow: hidden;
   white-space: pre;
-  margin-block: -0.15em;
+  margin-block: calc(-1 * var(--space-4));
+}
+
+.btn-xl .roll-letra {
+  margin-block: 0;
 }
 
 .roll-letra > span {
-  display: block;
-  padding-block: 0.15em;
+  display: flex;
+  align-items: center;
+  height: 100%;
   transition: translate var(--roll-duracion) var(--roll-curva) calc(var(--l) * var(--roll-retraso));
 }
 

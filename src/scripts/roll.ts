@@ -29,7 +29,8 @@ export function prepararRoll(boton: HTMLElement) {
         const texto = (hijo.textContent ?? '').replace(/\s+/g, ' ').trim()
         if (!texto) return
         const roll = grupo('roll')
-        ;[...texto].forEach((caracter) => roll.append(letra(indice++, caracter, caracter)))
+        // Espacio de no separación: la caja flexible de cada letra descarta un espacio común
+        ;[...texto].map((caracter) => (caracter === ' ' ? ' ' : caracter)).forEach((caracter) => roll.append(letra(indice++, caracter, caracter)))
         hijo.replaceWith(crear('roll-lector', texto), roll)
       } else if (hijo instanceof HTMLElement && hijo.matches('i')) {
         const roll = grupo('roll roll-icono')
