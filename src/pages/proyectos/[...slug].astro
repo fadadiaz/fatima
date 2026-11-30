@@ -108,7 +108,10 @@ const ogImagen = await getImage({
   }
 
   .proyecto-ficha {
-    font: 400 var(--text-sm) / var(--text-lg) var(--font-mono);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    font: 400 var(--text-sm) / var(--text-base) var(--font-mono);
     text-transform: uppercase;
     align-self: start;
   }
