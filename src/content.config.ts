@@ -15,6 +15,10 @@ const proyectos = defineCollection({
       href: z.string(),
     })).optional(),
     carpeta: z.string().optional(),
+    coautoria: z.array(z.object({
+      nombre: z.string(),
+      href: z.string().optional(),
+    })).optional(),
   })
 })
 

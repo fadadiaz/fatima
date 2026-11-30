@@ -5,6 +5,7 @@ import { Image } from 'astro:assets'
 import Layout from '../layouts/Layout.astro'
 import NavSecundario from '../components/NavSecundario.astro'
 import Footer from '../components/Footer.astro'
+import Icono from '../components/Icono.astro'
 
 const proyectos = await getCollection('proyectos')
 ---
@@ -18,7 +19,7 @@ const proyectos = await getCollection('proyectos')
     <header class="max-width min-padding">
       <div class="subtitulo">
         <h1>Proyectos</h1>
-        <button id="btn-azar" type="button" class="btn btn-pink btn-cursiva">Al azar <i class="fi fi-rs-dice-alt"></i></button>
+        <button id="btn-azar" type="button" class="btn btn-pink btn-cursiva">Al azar <Icono nombre="dado" /></button>
       </div>
     </header>
     <section class="grilla-proyectos max-width min-padding">

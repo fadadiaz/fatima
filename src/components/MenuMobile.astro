@@ -1,4 +1,6 @@
 ---
+import Icono from './Icono.astro'
+
 interface Props {
   bg?: string
 }
@@ -21,7 +23,7 @@ const id = `menu-${Math.random().toString(36).slice(2, 8)}`
   aria-controls={id}
   aria-expanded="false"
 >
-  Menú <i class="fi fi-rs-burger-menu"></i>
+  Menú <Icono nombre="menu" />
 </button>
 
 <nav id={id} class={`menu-mobile ${bg} min-padding h-100`} aria-hidden="true" inert>
@@ -34,7 +36,7 @@ const id = `menu-${Math.random().toString(36).slice(2, 8)}`
       aria-controls={id}
       aria-expanded="false"
     >
-      Cerrar <i class="fi fi-rs-cross-small"></i>
+      Cerrar <Icono nombre="cerrar" />
     </button>
   </div>
   <div class="content-nav">

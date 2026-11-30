@@ -148,11 +148,10 @@ p {
   text-wrap-style: balance;
 }
 
-i {
-    display: flex;
-    margin-left: var(--space-8);
-    align-items: flex-end;
-    height: stretch;
+.icono {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.125em;
 }
 
 h1 { font-family: var(--font-grotesk); font-size: var(--text-3xl); font-weight: 600; line-height: 1.1; }
@@ -248,8 +247,8 @@ button {
   white-space: nowrap;
 }
 
-.btn i {
-  align-items: center;
+.btn > .icono {
+  margin-left: var(--space-8);
 }
 
 .btn::before {
@@ -362,11 +361,6 @@ button {
 /* Ícono: el margen pasa a la caja que recorta */
 .roll-icono {
   margin-left: var(--space-8);
-}
-
-.roll-icono i {
-  margin-left: 0;
-  height: auto;
 }
 
 .btn:focus-visible .roll-letra > span {

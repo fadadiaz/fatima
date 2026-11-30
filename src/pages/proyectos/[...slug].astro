@@ -6,6 +6,7 @@ import Layout from '../../layouts/Layout.astro'
 import NavSecundario from '../../components/NavSecundario.astro'
 import Footer from '../../components/Footer.astro'
 import Visor from '../../components/Visor.astro'
+import Icono from '../../components/Icono.astro'
 
 export async function getStaticPaths() {
   const proyectos = await getCollection('proyectos')
@@ -55,12 +56,22 @@ const ogImagen = await getImage({
   <main class="margin-main">
     <header class="proyecto-header max-width min-padding grid-12">
       <h1 class="proyecto-titulo col" style="--start: 1; --end: 12;">{proyecto.data.titulo}</h1>
-      <p class="proyecto-categoria col" style="--start: 1; --end: 3;">{proyecto.data.categoria}</p>
+      <div class="proyecto-ficha col" style="--start: 1; --end: 3;">
+        <p>{proyecto.data.categoria}</p>
+        <p>{proyecto.data.fecha.slice(-4)}</p>
+        {proyecto.data.coautoria?.map((persona) => (
+          <p>
+            junto a {persona.href ? (
+              <a href={persona.href} target="_blank" rel="noopener"><span class="subrayado">{persona.nombre}</span><Icono nombre="flecha" /><span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            ) : persona.nombre}
+          </p>
+        ))}
+      </div>
       <p class="proyecto-descripcion col" style="--start: 3; --end: 9;">{proyecto.data.descripcion}</p>
       {proyecto.data.enlaces && (
         <div class="proyecto-enlaces col" style="--start: 3; --end: 9;">
           {proyecto.data.enlaces.map((enlace) => (
-            <a class="btn-link" href={enlace.href} target="_blank"><span class="subrayado">{enlace.texto}</span></a>
+            <a class="btn-link" href={enlace.href} target="_blank"><span class="subrayado">{enlace.texto}</span><Icono nombre="enlace" /><span class="solo-lectores"> (se abre en otra pestaña)</span></a>
           ))}
         </div>
       )}
@@ -96,10 +107,19 @@ const ogImagen = await getImage({
     }
   }
 
-  .proyecto-categoria {
+  .proyecto-ficha {
     font: 400 var(--text-sm) / var(--text-lg) var(--font-mono);
     text-transform: uppercase;
     align-self: start;
+  }
+
+  .proyecto-ficha a {
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  :is(.proyecto-ficha, .proyecto-enlaces) :global(.icono) {
+    margin-left: var(--space-4);
   }
 
   /* Navegación entre proyectos: anterior, aleatorio y siguiente */

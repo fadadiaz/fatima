@@ -1,0 +1,17 @@
+---
+// Trazo fino sin relleno, como Uicons regular straight (cuadrícula de 24)
+const TRAZOS = {
+  flecha: '<path d="M7 17 17 7M9 7h8v8"/>',
+  enlace: '<path d="M10.5 13.5a4 4 0 0 0 5.66 0l3.18-3.18a4 4 0 0 0-5.66-5.66L12.5 5.84"/><path d="M13.5 10.5a4 4 0 0 0-5.66 0l-3.18 3.18a4 4 0 0 0 5.66 5.66l1.18-1.18"/>',
+  dado: '<rect x="3.75" y="3.75" width="16.5" height="16.5"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/>',
+  cerrar: '<path d="m8 8 8 8M16 8l-8 8"/>',
+  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+} as const
+
+interface Props {
+  nombre: keyof typeof TRAZOS
+}
+const { nombre } = Astro.props
+---
+
+<svg class="icono" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false" set:html={TRAZOS[nombre]} />

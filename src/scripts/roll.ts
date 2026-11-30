@@ -32,9 +32,9 @@ export function prepararRoll(boton: HTMLElement) {
         // Espacio de no separación: la caja flexible de cada letra descarta un espacio común
         ;[...texto].map((caracter) => (caracter === ' ' ? ' ' : caracter)).forEach((caracter) => roll.append(letra(indice++, caracter, caracter)))
         hijo.replaceWith(crear('roll-lector', texto), roll)
-      } else if (hijo instanceof HTMLElement && hijo.matches('i')) {
+      } else if (hijo instanceof SVGElement && hijo.matches('.icono')) {
         const roll = grupo('roll roll-icono')
-        roll.append(letra(indice++, hijo.cloneNode(), hijo.cloneNode()))
+        roll.append(letra(indice++, hijo.cloneNode(true), hijo.cloneNode(true)))
         hijo.replaceWith(roll)
       } else if (hijo instanceof HTMLElement && !hijo.matches('.roll, .roll-lector')) {
         procesar(hijo)
