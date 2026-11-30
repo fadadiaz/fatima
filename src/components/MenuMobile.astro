@@ -96,6 +96,12 @@ const id = `menu-${Math.random().toString(36).slice(2, 8)}`
     gap: var(--space-32);
   }
 
+  /* Sin borde: el recorte del giro no descuenta los 4px del borde de .btn */
+  .btn-burger :global(.roll-letra),
+  .btn-cerrar :global(.roll-letra) {
+    margin-block: 0;
+  }
+
   .btn-cerrar {
     background: none;
     border: none;
