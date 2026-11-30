@@ -9,9 +9,6 @@ const configEtiquetas = {
   centro: 0.3, // de 0 a 1, atracción vertical hacia el nombre
   sangrado: 0.3, // parte del ancho que puede cortar el borde
   maxCortadas: null as number | null, // null: sin límite
-  alto: null as number | null, // svh; null: alto actual
-  altoExtremos: null as number | null, // solo celular
-  aparicion: false, // solo celular
 }
 
 // Configuración de las etiquetas esparcidas en celular, hasta 768px
@@ -24,8 +21,8 @@ const configEtiquetasMovil = {
   centro: 0.3,
   sangrado: 0.25,
   maxCortadas: 2 as number | null,
-  alto: 70 as number | null, // svh de las áreas intermedias
-  altoExtremos: 100 as number | null, // svh de la primera y la última área
+  alto: 70, // svh de las áreas intermedias
+  altoExtremos: 100, // svh de la primera y la última área
   aparicion: true, // las etiquetas aparecen y desaparecen al desplazarse
 }
 
@@ -331,8 +328,11 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     centro: number
     sangrado: number
     maxCortadas: number | null
-    alto: number | null
-    altoExtremos: number | null
+  }
+
+  interface ConfigMovil extends Config {
+    alto: number
+    altoExtremos: number
     aparicion: boolean
   }
 
@@ -540,12 +540,12 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
       return
     }
 
-    const config = JSON.parse(area.dataset.configMovil ?? '{}') as Config
+    const config = JSON.parse(area.dataset.configMovil ?? '{}') as ConfigMovil
     const semilla = semillaDe(config, area, indice)
     area.classList.add('esparcido')
     area.classList.toggle('aparicion', config.aparicion)
     const extremo = indice === 0 || indice === areas.length - 1
-    const alto = (extremo ? config.altoExtremos : config.alto) ?? 100
+    const alto = extremo ? config.altoExtremos : config.alto
     area.style.setProperty('--alto-movil', `${alto}svh`)
     area.style.minHeight = ''
 
