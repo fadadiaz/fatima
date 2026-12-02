@@ -20,11 +20,6 @@ const proyectos = defineCollection({
       href: z.string().optional(),
     })).optional(),
     contexto: z.string().optional(),
-    roles: z.array(z.object({
-      rol: z.string(),
-      personas: z.string(),
-    })).optional(),
-    herramientas: z.array(z.string()).optional(),
   })
 })
 

@@ -76,22 +76,6 @@ const ogImagen = await getImage({
           ))}
         </div>
       )}
-      {(proyecto.data.roles || proyecto.data.herramientas) && (
-        <dl class="proyecto-creditos col" style="--start: 3; --end: 9;">
-          {proyecto.data.roles?.map((item) => (
-            <div>
-              <dt>{item.rol}</dt>
-              <dd>{item.personas}</dd>
-            </div>
-          ))}
-          {proyecto.data.herramientas && (
-            <div>
-              <dt>Herramientas</dt>
-              <dd>{proyecto.data.herramientas.join(', ')}</dd>
-            </div>
-          )}
-        </dl>
-      )}
     </header>
     <section class="proyecto-body max-width min-padding">
       <Content />
@@ -206,20 +190,25 @@ const ogImagen = await getImage({
     gap: var(--space-8) var(--space-16);
 }
 
-  /* Roles y herramientas: rótulo como la ficha, nombres como la descripción */
-  .proyecto-creditos {
+  /* Créditos en el cuerpo: alineados con la descripción; rótulo como la ficha */
+  .proyecto-body :global(.creditos) {
+    padding-top: var(--space-32);
+  }
+
+  .proyecto-body :global(.creditos dl) {
+    grid-column: 3 / 9;
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
   }
 
-  .proyecto-creditos div {
+  .proyecto-body :global(.creditos dl > div) {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
   }
 
-  .proyecto-creditos dt {
+  .proyecto-body :global(.creditos dt) {
     font: 400 var(--text-sm) / var(--text-base) var(--font-mono);
     text-transform: uppercase;
   }
