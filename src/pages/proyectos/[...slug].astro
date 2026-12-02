@@ -59,7 +59,6 @@ const ogImagen = await getImage({
       <div class="proyecto-ficha col" style="--start: 1; --end: 3;">
         <p>{proyecto.data.categoria}</p>
         <p>{proyecto.data.fecha.slice(-4)}</p>
-        {proyecto.data.contexto && <p>{proyecto.data.contexto}</p>}
         {proyecto.data.coautoria?.map((persona) => (
           <p>
             junto a {persona.href ? (

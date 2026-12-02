@@ -19,7 +19,6 @@ const proyectos = defineCollection({
       nombre: z.string(),
       href: z.string().optional(),
     })).optional(),
-    contexto: z.string().optional(),
   })
 })
 
