@@ -10,10 +10,6 @@
   --fa-gray: #F4F4F5;
   --color-none: transparent;
 
-  /* Selección: texto negro sobre fa-pink, fa-orange o fa-green; fa-white sobre fa-black */
-  --seleccion-fondo: var(--fa-pink);
-  --seleccion-texto: var(--fa-black);
-
   --font-grotesk: "Space Grotesk", sans-serif;
   --font-mono: "Space Mono", monospace;
   --font-body: "Work Sans", sans-serif;
@@ -70,8 +66,8 @@ html {
 }
 
 ::selection {
-  background-color: var(--seleccion-fondo);
-  color: var(--seleccion-texto);
+  background-color: var(--fa-pink);
+  color: var(--fa-black);
 }
 
 @media (prefers-reduced-motion: reduce) {
