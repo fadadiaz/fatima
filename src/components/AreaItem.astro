@@ -179,8 +179,29 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     filter: blur(15px);
   }
 
+  /* Flotación: --flotar se suma al transform de cada disposición */
+  @property --flotar {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @keyframes flotar {
+    to {
+      --flotar: 10px;
+    }
+  }
+
   .tag-item .btn-tag {
     cursor: pointer;
+    transform: translateY(var(--flotar));
+  }
+
+  /* Duración entre 3 y 4 s y fase repartidas por índice para que no coincidan */
+  @media (prefers-reduced-motion: no-preference) {
+    .tag-item .btn-tag {
+      animation: flotar calc(3s + mod(var(--i) * 0.618s, 1s)) ease-in-out calc(mod(var(--i) * 1.3s, 3s) * -1) infinite alternate;
+    }
   }
 
   /* Ancho de la línea más larga del nombre, medido por el script */
@@ -250,7 +271,7 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
       position: absolute;
       left: var(--x, 50%);
       top: var(--y, 50%);
-      transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+      transform: translateY(var(--flotar)) translate(-50%, -50%) rotate(var(--r, 0deg));
       translate: 0 var(--tags-desplazamiento);
       transition: translate 0s linear var(--tags-salida);
       white-space: nowrap;
@@ -318,7 +339,7 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
       position: absolute;
       left: var(--x, 50%);
       top: var(--y, 50%);
-      transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+      transform: translateY(var(--flotar)) translate(-50%, -50%) rotate(var(--r, 0deg));
       white-space: nowrap;
       pointer-events: auto;
     }
