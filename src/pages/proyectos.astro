@@ -38,7 +38,7 @@ const proyectos = await getCollection('proyectos')
             </div>
           </div>
           <div class="proyecto-card-info">
-            <h3 class="btn-link"><span class="subrayado">{proyecto.data.titulo}</span></h3>
+            <h2 class="btn-link"><span class="subrayado">{proyecto.data.titulo}</span></h2>
             <p class="font-mono">{proyecto.data.fecha}</p>
           </div>
         </a>
@@ -131,7 +131,7 @@ const proyectos = await getCollection('proyectos')
     white-space: nowrap;
   }
 
-  .proyecto-card-info h3 {
+  .proyecto-card-info h2 {
     min-width: 0;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -144,7 +144,7 @@ const proyectos = await getCollection('proyectos')
       gap: var(--space-4);
     }
 
-    .proyecto-card-info h3 {
+    .proyecto-card-info h2 {
       width: 100%;
     }
   }
