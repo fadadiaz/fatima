@@ -59,6 +59,7 @@ const ogImagen = await getImage({
       <div class="proyecto-ficha col" style="--start: 1; --end: 3;">
         <p>{proyecto.data.categoria}</p>
         <p>{proyecto.data.fecha.slice(-4)}</p>
+        {proyecto.data.contexto && <p>{proyecto.data.contexto}</p>}
         {proyecto.data.coautoria?.map((persona) => (
           <p>
             junto a {persona.href ? (
@@ -74,6 +75,22 @@ const ogImagen = await getImage({
             <a class="btn-link" href={enlace.href} target="_blank"><span class="subrayado">{enlace.texto}</span><Icono nombre="enlace" /><span class="solo-lectores"> (se abre en otra pestaña)</span></a>
           ))}
         </div>
+      )}
+      {(proyecto.data.roles || proyecto.data.herramientas) && (
+        <dl class="proyecto-creditos col" style="--start: 3; --end: 9;">
+          {proyecto.data.roles?.map((item) => (
+            <div>
+              <dt>{item.rol}</dt>
+              <dd>{item.personas}</dd>
+            </div>
+          ))}
+          {proyecto.data.herramientas && (
+            <div>
+              <dt>Herramientas</dt>
+              <dd>{proyecto.data.herramientas.join(', ')}</dd>
+            </div>
+          )}
+        </dl>
       )}
     </header>
     <section class="proyecto-body max-width min-padding">
@@ -188,6 +205,32 @@ const ogImagen = await getImage({
     flex-direction: row;
     gap: var(--space-8) var(--space-16);
 }
+
+  /* Roles y herramientas: rótulo como la ficha, nombres como la descripción */
+  .proyecto-creditos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .proyecto-creditos div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .proyecto-creditos dt {
+    font: 400 var(--text-sm) / var(--text-base) var(--font-mono);
+    text-transform: uppercase;
+  }
+
+  .proyecto-body :global(.video-embebido) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
 
   .proyecto-body {
       gap: var(--space-8);

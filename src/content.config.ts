@@ -6,7 +6,7 @@ const proyectos = defineCollection({
   schema: ({ image }) => z.object({
     titulo: z.string(),
     descripcion: z.string().optional(),
-    categoria: z.enum(['Identidad Visual', 'Diseño Web', 'Integraciones Digitales', 'Herramientas Digitales', 'Diseño editorial']),
+    categoria: z.enum(['Identidad Visual', 'Diseño Web', 'Integraciones Digitales', 'Herramientas Digitales', 'Diseño editorial', 'Audiovisual']),
     fecha: z.string(),
     portada: image(),
     destacado: z.boolean().default(false),
@@ -19,6 +19,12 @@ const proyectos = defineCollection({
       nombre: z.string(),
       href: z.string().optional(),
     })).optional(),
+    contexto: z.string().optional(),
+    roles: z.array(z.object({
+      rol: z.string(),
+      personas: z.string(),
+    })).optional(),
+    herramientas: z.array(z.string()).optional(),
   })
 })
 
