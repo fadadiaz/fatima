@@ -79,25 +79,26 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     flex-direction: column;
   }
 
-  /* Capas: las etiquetas sobre el nombre, salvo con la descripción abierta o saliendo */
   .areas-nombre {
     position: relative;
-    z-index: 0;
   }
 
+  /* Capas: el cambio ocurre siempre con las etiquetas desenfocadas */
   .tag-item {
     z-index: 1;
   }
 
-  .areas-item.abierta .areas-nombre,
-  .areas-item.cerrando .areas-nombre {
-    z-index: 2;
-  }
-
   .areas-boton {
+    position: relative;
+    z-index: 0;
     color: inherit;
     cursor: pointer;
     user-select: none;
+  }
+
+  .areas-item.abierta .areas-boton {
+    z-index: 2;
+    transition: z-index 0s linear var(--tags-desenfoque);
   }
 
   .areas-descripcion {
@@ -128,11 +129,12 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     visibility: visible;
   }
 
-  /* Duraciones que también lee el script */
+  /* Duraciones; las de la descripción también las lee el script */
   .areas-item {
     --descripcion-entrada: 500ms;
     --descripcion-salida: 350ms;
     --descripcion-retraso: 15ms;
+    --tags-desenfoque: 500ms;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -202,7 +204,7 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     display: flex;
     gap: var(--space-8);
     justify-content: center;
-    transition: filter 0.5s ease;
+    transition: filter var(--tags-desenfoque) ease;
     flex-wrap: wrap;
     list-style: none;
   }
@@ -263,6 +265,7 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     .tag-item li,
     .tag-item .btn-tag,
     .areas-item,
+    .areas-boton,
     .areas-descripcion {
       transition: none !important;
     }
@@ -707,11 +710,6 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     return base + Math.max(0, palabras - 1) * retraso
   }
 
-  const duracionDesenfoque = (area: HTMLElement) => {
-    const etiquetas = area.querySelector('.tag-item')
-    return etiquetas ? parseFloat(getComputedStyle(etiquetas).transitionDuration) * 1000 : 0
-  }
-
   function marcarDescripcion(area: HTMLElement, abrir: boolean) {
     const boton = area.querySelector<HTMLButtonElement>('.areas-boton')
     const descripcion = area.querySelector<HTMLElement>('.areas-descripcion')
@@ -733,8 +731,7 @@ const idDescripcion = `descripcion-${Math.random().toString(36).slice(2, 8)}`
     }
     ajustarEspacio(area)
 
-    // Al cerrar, "cerrando" sigue hasta que termina la salida del texto y se quita el desenfoque
-    const espera = abrir ? duracionTotal(area, true) : Math.max(duracionTotal(area, false), duracionDesenfoque(area))
+    const espera = duracionTotal(area, abrir)
     area.dataset.espera = String(
       window.setTimeout(() => {
         if (!abrir) area.classList.remove('cerrando')
